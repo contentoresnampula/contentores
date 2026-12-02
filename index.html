@@ -828,7 +828,7 @@ th { background: var(--surface-alt); font-weight: 700; }
 /* ============================================================================
    CONFIGURAÇÃO PRINCIPAL (COLE AQUI O URL DO GOOGLE APPS SCRIPT)
    ============================================================================ */
-const URL_API = "COLE_AQUI_O_URL_DO_APPS_SCRIPT";
+const URL_API = "https://script.google.com/macros/s/AKfycbxTGFkUwH_wNcJxidHLcnFAYlK_ZnYV1reojVLDQL5gYhNvYftCq_nKj3OVSHe4couXaQ/exec";
 const RAIO = 150; // Raio em metros para agrupar pedidos no mesmo bairro e estado
 
 const BAIRROS = [
@@ -884,22 +884,29 @@ function classeUrgencia(pct, estado) {
   return { card: "urg-yellow", tag: "tag-yellow", hex: "#c99700" };
 }
 
-function formatarDataHora(iso) {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return String(iso);
-  return d.toLocaleString("pt-PT", {
+function paraMs(v) {
+  if (v === null || v === undefined || v === "") return 0;
+  if (typeof v === "number") return isFinite(v) ? v : 0;
+  const n = Number(v);
+  if (isFinite(n) && n > 100000000000) return n;
+  const t = new Date(v).getTime();
+  return isNaN(t) ? 0 : t;
+}
+
+function formatarDataHora(v) {
+  const ms = paraMs(v);
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString("pt-PT", {
     timeZone: "Africa/Maputo",
     day: "2-digit", month: "2-digit", year: "numeric",
     hour: "2-digit", minute: "2-digit"
   });
 }
 
-function horasEntre(isoA, isoB) {
-  if (!isoA || !isoB) return null;
-  const a = new Date(isoA).getTime();
-  const b = new Date(isoB).getTime();
-  if (isNaN(a) || isNaN(b) || b < a) return null;
+function horasEntre(vA, vB) {
+  const a = paraMs(vA);
+  const b = paraMs(vB);
+  if (!a || !b || b < a) return null;
   return (b - a) / 3600000;
 }
 
@@ -942,8 +949,8 @@ function agruparPedidos(lista) {
       alvo.ids.push(r.id);
       alvo.items.push(r);
       if ((Number(r.pct) || 0) > alvo.maxPct) alvo.maxPct = Number(r.pct) || 0;
-      if (new Date(r.ts) < new Date(alvo.oldestTs)) alvo.oldestTs = r.ts;
-      if (new Date(r.ts) >= new Date(alvo.latestTs)) {
+      if (paraMs(r.ts) < paraMs(alvo.oldestTs)) alvo.oldestTs = r.ts;
+      if (paraMs(r.ts) >= paraMs(alvo.latestTs)) {
         alvo.latestTs = r.ts;
         alvo.lat = r.lat;
         alvo.lng = r.lng;
@@ -954,7 +961,7 @@ function agruparPedidos(lista) {
   // Ordenar por urgência: percentagem mais alta primeiro, depois o mais antigo
   grupos.sort((a, b) => {
     if (b.maxPct !== a.maxPct) return b.maxPct - a.maxPct;
-    return new Date(a.oldestTs) - new Date(b.oldestTs);
+    return paraMs(a.oldestTs) - paraMs(b.oldestTs);
   });
   return grupos;
 }
@@ -1055,7 +1062,12 @@ function obterLocalizacao() {
     if (melhor.acc > 100) {
       app.coords = null;
       box.className = "status-box warn";
-      box.textContent = `Localização pouco precisa (cerca de ${Math.round(melhor.acc)} m). Vá para um local mais aberto perto do contentor e tente novamente (precisamos de 100 m ou menos).`;
+      const metros = Math.round(melhor.acc);
+      if (metros >= 1000) {
+        box.textContent = `Localização pouco precisa (cerca de ${metros} m). Isto acontece no computador (sem GPS), dentro de edifícios ou com a «Localização exata» desligada. Use o telemóvel ao ar livre perto do contentor, com o GPS e a Localização exata ligados (precisamos de 100 m ou menos).`;
+      } else {
+        box.textContent = `Localização pouco precisa (cerca de ${metros} m). Vá para um local mais aberto perto do contentor e tente novamente (precisamos de 100 m ou menos).`;
+      }
       return;
     }
     app.coords = melhor;
@@ -1077,6 +1089,10 @@ function obterLocalizacao() {
       }
     },
     err => {
+      if (err.code === 3 && melhor) {
+        concluir();
+        return;
+      }
       pararGps();
       btn.disabled = false;
       btn.textContent = "Obter localização";
@@ -1132,12 +1148,15 @@ async function enviarReporteMorador() {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
+        action: "novo",
         acao: "novo",
         bairro: bairro,
         pct: app.selectedPct,
-        lat: app.coords.lat,
-        lng: app.coords.lng,
-        fotoBase64: app.fotoBase64
+        lat: Number(Number(app.coords.lat).toFixed(6)),
+        lng: Number(Number(app.coords.lng).toFixed(6)),
+        foto: app.fotoBase64,
+        fotoBase64: app.fotoBase64,
+        pw: ""
       })
     });
     const data = await res.json();
@@ -1190,7 +1209,7 @@ async function consultarServidor(primeiraVez = false) {
   try {
     const res = await fetch(`${URL_API}?pw=${encodeURIComponent(app.pw)}&_t=${Date.now()}`);
     const data = await res.json();
-    if (!data.ok || data.role === "public") return;
+    if (!data || (data.role !== "admin" && data.role !== "campo")) return;
 
     const novasLinhas = Array.isArray(data.rows) ? data.rows : [];
     if (primeiraVez) {
@@ -1274,7 +1293,7 @@ async function submeterLogin() {
   try {
     const res = await fetch(`${URL_API}?pw=${encodeURIComponent(pw)}&_t=${Date.now()}`);
     const data = await res.json();
-    if (!data.ok || data.role === "public") {
+    if (!data || (data.role !== "admin" && data.role !== "campo")) {
       throw new Error("Senha ou código incorrecto.");
     }
     if (app.pendingLoginRole === "admin" && data.role !== "admin") {
@@ -1301,24 +1320,48 @@ async function submeterLogin() {
 /* ============================================================================
    ACÇÕES NO SERVIDOR (MUDAR ESTADO, ELIMINAR, CONFIG)
    ============================================================================ */
+function mostrarAviso(titulo, msg) {
+  $("confirm-title").textContent = titulo;
+  $("confirm-msg").textContent = msg;
+  $("btn-confirm-no").classList.add("hidden");
+  $("btn-confirm-yes").textContent = "OK";
+  app.confirmCb = () => {
+    $("btn-confirm-no").classList.remove("hidden");
+    $("btn-confirm-yes").textContent = "Confirmar";
+  };
+  $("modal-confirm").classList.remove("hidden");
+}
+
 async function mudarEstadoGrupo(ids, novoEstado) {
   try {
-    const res = await fetch(URL_API, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ acao: "estado", pw: app.pw, ids: ids, novoEstado: novoEstado })
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.erro || "Erro ao actualizar estado.");
+    for (const id of ids) {
+      const res = await fetch(URL_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "estado",
+          acao: "estado",
+          pw: app.pw,
+          id: id,
+          ids: [id],
+          estado: novoEstado,
+          novoEstado: novoEstado
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.erro || "Erro ao actualizar estado.");
+    }
     await consultarServidor(true);
   } catch (err) {
-    alert("Erro: " + err.message);
+    mostrarAviso("Erro", err.message);
   }
 }
 
 function pedirConfirmacao(titulo, msg, cb) {
   $("confirm-title").textContent = titulo;
   $("confirm-msg").textContent = msg;
+  $("btn-confirm-no").classList.remove("hidden");
+  $("btn-confirm-yes").textContent = "Confirmar";
   app.confirmCb = cb;
   $("modal-confirm").classList.remove("hidden");
 }
@@ -1328,13 +1371,13 @@ async function apagarIds(ids) {
     const res = await fetch(URL_API, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ acao: "apagar", pw: app.pw, ids: ids })
+      body: JSON.stringify({ action: "apagar", acao: "apagar", pw: app.pw, ids: ids })
     });
     const data = await res.json();
     if (!data.ok) throw new Error(data.erro || "Erro ao eliminar.");
     await consultarServidor(true);
   } catch (err) {
-    alert("Erro: " + err.message);
+    mostrarAviso("Erro", err.message);
   }
 }
 
@@ -1457,7 +1500,7 @@ function renderAdmin() {
   // Arquivo (Recolhido, mais recentes primeiro, individuais)
   const arqEl = $("admin-archive-list");
   arqEl.innerHTML = "";
-  const arqOrdenados = [...recolhidos].sort((a, b) => new Date(b.tf || b.ts) - new Date(a.tf || a.ts));
+  const arqOrdenados = [...recolhidos].sort((a, b) => paraMs(b.tf || b.ts) - paraMs(a.tf || a.ts));
   if (arqOrdenados.length === 0) {
     arqEl.innerHTML = `<div class="card"><p style="margin:0;color:var(--ink-muted);">Ainda não existem pedidos arquivados.</p></div>`;
   } else {
@@ -1545,10 +1588,10 @@ function filtrarPorPeriodo(rows, periodo) {
   const agora = Date.now();
   const hojeStr = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Maputo" });
   return rows.filter(r => {
-    const t = new Date(r.ts).getTime();
-    if (isNaN(t)) return false;
+    const t = paraMs(r.ts);
+    if (!t) return false;
     if (periodo === "today") {
-      return new Date(r.ts).toLocaleDateString("en-CA", { timeZone: "Africa/Maputo" }) === hojeStr;
+      return new Date(t).toLocaleDateString("en-CA", { timeZone: "Africa/Maputo" }) === hojeStr;
     }
     const dias = periodo === "7d" ? 7 : 30;
     return (agora - t) <= dias * 86400000;
@@ -1856,7 +1899,15 @@ function iniciar() {
       const res = await fetch(URL_API, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ acao: "config", pw: app.pw, novaPwAdmin, novaPwCampo })
+        body: JSON.stringify({
+          action: "config",
+          acao: "config",
+          pw: app.pw,
+          admin: novaPwAdmin,
+          novaPwAdmin: novaPwAdmin,
+          campo: novaPwCampo,
+          novaPwCampo: novaPwCampo
+        })
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.erro || "Erro ao guardar senhas.");
@@ -1879,11 +1930,11 @@ function iniciar() {
     const alvo = recolhidos.filter(r => {
       if (age === "all") return true;
       const dias = Number(age);
-      const t = new Date(r.tf || r.ts).getTime();
-      return !isNaN(t) && (agora - t) >= dias * 86400000;
+      const t = paraMs(r.tf || r.ts);
+      return t > 0 && (agora - t) >= dias * 86400000;
     });
     if (alvo.length === 0) {
-      alert("Não existem pedidos arquivados que correspondam a esse critério.");
+      mostrarAviso("Sem registos", "Não existem pedidos arquivados que correspondam a esse critério.");
       return;
     }
     pedirConfirmacao(
@@ -1908,8 +1959,9 @@ function iniciar() {
   $("btn-adm-csv-todos").addEventListener("click", () => {
     const p = $("admin-period").value;
     const lista = filtrarPorPeriodo(app.rows, p);
+    const iso = v => { const m = paraMs(v); return m ? new Date(m).toISOString() : ""; };
     const hdr = ["id", "ts", "bairro", "pct", "lat", "lng", "foto", "estado", "tm", "tr", "tf"];
-    const rows = lista.map(r => [r.id, r.ts, r.bairro, r.pct, r.lat, r.lng, r.foto, r.estado, r.tm, r.tr, r.tf]);
+    const rows = lista.map(r => [r.id, iso(r.ts), r.bairro, r.pct, r.lat, r.lng, r.foto, r.estado, iso(r.tm), iso(r.tr), iso(r.tf)]);
     descarregarCsv("contentores_nampula_todos_pedidos.csv", [hdr, ...rows]);
   });
 
