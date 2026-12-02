@@ -1,255 +1,1949 @@
-<!doctype html>
-<html lang="pt"><head><meta charset="utf-8">
-<meta name="theme-color" content="#2f7d46"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contentores Nampula</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contentores de Nampula</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
-:root{--bg:#f4f6f2;--c:#fff;--t:#1b2a1e;--m:#5f6d62;--b:#d9dfd6;--g:#2f7d46;--y:#c99700;--r:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131a14;--c:#1d261f;--t:#e7eee8;--m:#9aa99d;--b:#2e3a30}}
-:root[data-theme="dark"]{--bg:#131a14;--c:#1d261f;--t:#e7eee8;--m:#9aa99d;--b:#2e3a30}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--t);font:16px/1.4 system-ui,sans-serif;max-width:560px;margin:auto;padding:12px}
-h1{font-size:19px;margin:4px 0 10px}.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;padding:10px 2px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;font-size:13px}
-.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px}
-label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
-select,input[type=text],input[type=password]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-size:16px}
-.pcts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.pcts button{padding:10px 0;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font-size:14px}
-.pcts button.on{background:var(--g);color:#fff}
-.big{width:100%;padding:13px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:16px;margin-top:12px}
-.sm{padding:7px 10px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font-size:13px;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
-.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}
-img.f{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-top:8px}
-.m{color:var(--m);font-size:13px}.st{display:flex;gap:8px;margin-bottom:10px}.st div{flex:1;text-align:center}.st b{display:block;font-size:22px}
-</style></head><body>
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><button class="sm" id="burger" style="font-size:22px;margin:0;padding:4px 12px" aria-label="Menu">☰</button><h1 style="margin:0">♻️ Contentores de Nampula</h1></div>
-<div id="alerta" style="display:none;background:#d9822b;color:#fff;padding:12px 14px;border-radius:12px;margin-bottom:10px;font-size:16px;cursor:pointer"></div>
-<div id="menu" class="card" style="display:none;margin-bottom:12px"><button class="sm" data-go="0" style="display:block;width:100%;margin:0 0 8px;padding:12px;text-align:left">📝 Reportar um contentor</button><button class="sm" data-go="1" style="display:block;width:100%;margin:0 0 8px;padding:12px;text-align:left">🚛 Equipa de campo</button><button class="sm" data-go="2" style="display:block;width:100%;margin:0 0 8px;padding:12px;text-align:left">🔐 Administrador</button><button class="sm" data-go="i" style="display:block;width:100%;margin:0;padding:12px;text-align:left">ℹ️ Sobre o projeto</button></div>
-<div class="tabs" style="display:none"><button id="t0">Morador</button><button id="t1">Campo</button><button id="t2">Admin</button></div>
-<div id="v"></div>
+:root {
+  --bg: #F4F6F4;
+  --surface: #FFFFFF;
+  --surface-alt: #ECF1ED;
+  --ink: #17231C;
+  --ink-muted: #4E5F54;
+  --border: #D5DFD8;
+  --primary: #1B6B46;
+  --primary-dark: #134E33;
+  --primary-soft: #E3F2EA;
+  --urg-red: #c0392b;
+  --urg-orange: #d9822b;
+  --urg-yellow: #c99700;
+  --urg-green: #2f7d46;
+  --danger-bg: #FDECEA;
+  --warn-bg: #FFF4E5;
+  --shadow: 0 2px 10px rgba(15, 35, 24, 0.06);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1713;
+    --surface: #18231D;
+    --surface-alt: #213028;
+    --ink: #EEF4F0;
+    --ink-muted: #A7B8AE;
+    --border: #2D3F35;
+    --primary: #2D9363;
+    --primary-dark: #23754E;
+    --primary-soft: #1B382A;
+    --danger-bg: #3A1D1B;
+    --warn-bg: #382814;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Barra superior mobile-first (<= 56px) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  height: 56px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 10px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.role-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Faixa laranja de alerta em tempo real */
+.alert-banner {
+  background: var(--urg-orange);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* Menu lateral (Drawer) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(300px, 85vw);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  z-index: 1300;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-item {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drawer-item:hover, .drawer-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+/* Contentor principal responsivo */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 14px 48px 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.card h2, .card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+/* Cartões de pedidos com borda esquerda da cor de urgência */
+.req-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--urg-yellow);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.req-card.urg-red { border-left-color: var(--urg-red); }
+.req-card.urg-orange { border-left-color: var(--urg-orange); }
+.req-card.urg-yellow { border-left-color: var(--urg-yellow); }
+.req-card.urg-green { border-left-color: var(--urg-green); }
+
+.req-photo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+
+.req-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.tag-red { background: var(--urg-red); color: #fff; border-color: var(--urg-red); }
+.tag-orange { background: var(--urg-orange); color: #fff; border-color: var(--urg-orange); }
+.tag-yellow { background: var(--urg-yellow); color: #fff; border-color: var(--urg-yellow); }
+.tag-green { background: var(--urg-green); color: #fff; border-color: var(--urg-green); }
+
+/* Botões e formulários mobile-first */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-danger { background: var(--urg-red); color: #FFFFFF; border-color: var(--urg-red); }
+.btn-warn { background: var(--urg-orange); color: #FFFFFF; border-color: var(--urg-orange); }
+.btn-ok { background: var(--urg-green); color: #FFFFFF; border-color: var(--urg-green); }
+.btn-sm { min-height: 38px; padding: 6px 12px; font-size: 13.5px; }
+.btn-block { width: 100%; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.field select, .field input[type="text"], .field input[type="password"] {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.pct-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.pct-btn {
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pct-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.photo-preview {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+.status-box {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.status-box.ok { border-color: var(--urg-green); background: var(--primary-soft); }
+.status-box.err { border-color: var(--urg-red); background: var(--danger-bg); }
+.status-box.warn { border-color: var(--urg-orange); background: var(--warn-bg); }
+
+/* Sub-abas Admin & Campo */
+.subtabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+}
+
+.subtab {
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.subtab.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+/* KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.kpi-num { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.kpi-lbl { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+
+/* Tabelas */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th { background: var(--surface-alt); font-weight: 700; }
+
+/* Mapa */
+#admin-map {
+  width: 100%;
+  height: 62vh;
+  min-height: 360px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  z-index: 1;
+}
+
+/* Modais */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.author-hero {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #FFFFFF;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.author-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px 0;
+}
+
+.author-tag {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .req-card { grid-template-columns: 1fr; }
+  .req-photo { width: 100%; height: 180px; }
+  .pct-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .topbar, .subtabs, .no-print { display: none !important; }
+  body { background: #FFFFFF; color: #000000; }
+  .card { box-shadow: none; border: 1px solid #CCC; }
+}
+</style>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<body>
+<!-- BARRA SUPERIOR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="menu-btn" id="btn-menu" aria-label="Abrir menu">&#9776;</button>
+    <h1 class="topbar-title">Contentores de Nampula</h1>
+  </div>
+  <span id="role-indicator" class="role-label">Morador</span>
+</header>
+
+<!-- FAIXA LARANJA DE ALERTA (ADMIN) -->
+<div id="admin-alert-banner" class="alert-banner hidden" role="button" tabindex="0">
+  <span id="admin-alert-text">Novo aviso recebido</span>
+  <span>Ver Ativos &rarr;</span>
+</div>
+
+<!-- MENU LATERAL -->
+<div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+<nav id="drawer-panel" class="drawer-panel hidden" aria-label="Menu principal">
+  <div class="drawer-head">
+    <strong>Menu</strong>
+    <button type="button" class="btn btn-sm" id="btn-close-drawer">Fechar</button>
+  </div>
+  <button type="button" class="drawer-item active" data-nav="morador">Reportar um contentor</button>
+  <button type="button" class="drawer-item" data-nav="campo">Equipa de campo</button>
+  <button type="button" class="drawer-item" data-nav="admin">Administrador</button>
+  <button type="button" class="drawer-item" data-nav="sobre">Sobre o projecto</button>
+</nav>
+
+<main class="container">
+  <!-- ECRÃ DE INTRODUÇÃO / SOBRE O PROJECTO -->
+  <section id="view-intro" class="hidden">
+    <div class="card">
+      <h2 style="font-size:22px;">Bem-vindo</h2>
+      <p style="color:var(--ink-muted); margin-top:0;">Ferramenta comunitária gratuita para ajudar a manter Nampula limpa.</p>
+
+      <div class="author-hero">
+        <div style="font-size:12px; opacity:0.85; text-transform:uppercase; letter-spacing:0.05em;">Quem criou</div>
+        <div style="font-size:22px; font-weight:800; margin-top:2px;">João Celestino</div>
+        <div class="author-tags">
+          <span class="author-tag">Natural de Nampula</span>
+          <span class="author-tag">Geólogo</span>
+          <span class="author-tag">Modelador 3D</span>
+          <span class="author-tag">Técnico de SIG</span>
+        </div>
+        <p style="margin:0; font-size:14.5px; line-height:1.5;">
+          Jovem com muita vontade de aprofundar os seus conhecimentos em geociências e ambiente. Criou esta ferramenta para ajudar Nampula a manter as ruas limpas, usando a localização e os dados para decidir melhor onde e quando recolher o lixo.
+        </p>
+      </div>
+
+      <h3>Objectivos</h3>
+      <ul style="padding-left:20px; margin-top:4px;">
+        <li>Evitar lixo espalhado quando os contentores enchem;</li>
+        <li>Avisar a equipa com foto e localização exacta;</li>
+        <li>Dar transparência medindo o tempo de cada etapa, bairro a bairro.</li>
+      </ul>
+
+      <h3>Recomendações aos moradores</h3>
+      <ul style="padding-left:20px; margin-top:4px;">
+        <li>Tirar a foto junto ao contentor, com o contentor e o lixo à volta visíveis;</li>
+        <li>Activar a localização do telemóvel antes de enviar;</li>
+        <li>Fazer apenas um reporte por contentor por dia;</li>
+        <li>Deitar o lixo dentro do contentor e nunca queimar.</li>
+      </ul>
+
+      <h3>Quando alertar</h3>
+      <ul style="padding-left:20px; margin-top:4px;">
+        <li><strong>75%:</strong> quase cheio;</li>
+        <li><strong>100%:</strong> cheio, avisar já;</li>
+        <li><strong>Transbordando:</strong> urgente.</li>
+      </ul>
+
+      <div class="status-box warn" style="margin-bottom:16px;">
+        <strong>Aviso:</strong> Esta aplicação não serve para emergências de saúde ou segurança.
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btn-start-app">Começar</button>
+    </div>
+  </section>
+
+  <!-- ECRÃ DO MORADOR -->
+  <section id="view-morador">
+    <div id="api-not-configured-note" class="status-box warn hidden" style="margin-bottom:14px;">
+      <strong>Servidor ainda não ligado:</strong> Para enviar reportes reais, cole o URL do Google Apps Script na constante <code>URL_API</code> dentro do ficheiro <code>index.html</code>.
+    </div>
+
+    <div class="card">
+      <h2>Avisar sobre um contentor cheio</h2>
+      <p style="color:var(--ink-muted); margin-top:0; font-size:14.5px;">Não precisa de conta nem senha. Siga os 4 passos abaixo.</p>
+
+      <!-- 1) Foto -->
+      <div class="field">
+        <label for="input-foto">1. Foto do contentor</label>
+        <input type="file" id="input-foto" accept="image/*" capture="environment" class="hidden">
+        <button type="button" class="btn btn-block" id="btn-take-photo">Tirar / escolher foto do contentor</button>
+        <img id="foto-preview" class="photo-preview hidden" alt="Pré-visualização da foto do contentor">
+        <div id="foto-status" class="status-box hidden"></div>
+      </div>
+
+      <!-- 2) Localização -->
+      <div class="field">
+        <label>2. Localização GPS</label>
+        <button type="button" class="btn btn-primary btn-block" id="btn-get-gps">Obter localização</button>
+        <div id="gps-status" class="status-box hidden"></div>
+      </div>
+
+      <!-- 3) Bairro -->
+      <div class="field">
+        <label for="select-bairro">3. Bairro</label>
+        <select id="select-bairro">
+          <option value="">-- Escolha o bairro --</option>
+        </select>
+      </div>
+
+      <!-- 4) Quanto está cheio -->
+      <div class="field">
+        <label>4. Quanto está cheio?</label>
+        <div class="pct-grid" id="pct-buttons">
+          <button type="button" class="pct-btn" data-pct="25">25%</button>
+          <button type="button" class="pct-btn" data-pct="50">50%</button>
+          <button type="button" class="pct-btn" data-pct="75">75%</button>
+          <button type="button" class="pct-btn" data-pct="100">100%</button>
+          <button type="button" class="pct-btn" data-pct="125">Transb.</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btn-send-report" style="min-height:50px; font-size:16px;">Enviar reporte</button>
+      <div id="send-status" class="status-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ECRÃ DA EQUIPA DE CAMPO -->
+  <section id="view-campo" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div class="subtabs" style="margin-bottom:0;">
+        <button type="button" class="subtab active" data-campo-tab="recolher">Recolher</button>
+        <button type="button" class="subtab" data-campo-tab="relatorio">Relatório</button>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-campo-logout">Sair</button>
+    </div>
+
+    <div id="campo-tab-recolher">
+      <div id="campo-list"></div>
+    </div>
+
+    <div id="campo-tab-relatorio" class="hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Relatório da equipa de campo</h3>
+          <select id="campo-period" style="min-height:38px; padding:4px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);">
+            <option value="all">Tudo</option>
+            <option value="today">Hoje</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="30d">Últimos 30 dias</option>
+          </select>
+        </div>
+        <div class="btn-row no-print" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-sm" id="btn-campo-csv">CSV por bairro</button>
+          <button type="button" class="btn btn-sm" id="btn-campo-png">Imagem PNG</button>
+          <button type="button" class="btn btn-sm" id="btn-campo-pdf">PDF (Imprimir)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bairro</th>
+                <th>Aguardam</th>
+                <th>Em recolha</th>
+                <th>Recolhidos</th>
+                <th>h Recolha</th>
+                <th>h Mandado&rarr;Recolhido</th>
+              </tr>
+            </thead>
+            <tbody id="campo-report-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECRÃ DO ADMINISTRADOR -->
+  <section id="view-admin" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div class="subtabs" style="margin-bottom:0;">
+        <button type="button" class="subtab active" data-admin-tab="ativos">Ativos</button>
+        <button type="button" class="subtab" data-admin-tab="mapa">Mapa</button>
+        <button type="button" class="subtab" data-admin-tab="arquivo">Arquivo</button>
+        <button type="button" class="subtab" data-admin-tab="relatorio">Relatório</button>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-admin-logout">Sair</button>
+    </div>
+
+    <!-- ATIVOS -->
+    <div id="admin-tab-ativos">
+      <div class="kpi-grid" id="admin-kpis"></div>
+      <div id="admin-active-list"></div>
+
+      <div class="card">
+        <h3>Definições</h3>
+        <p style="font-size:13.5px; color:var(--ink-muted); margin-top:0;">Altere a palavra-passe do administrador e o código de acesso da equipa de campo.</p>
+        <div class="field">
+          <label for="cfg-pw-admin">Nova palavra-passe do administrador (deixe vazio para não mudar)</label>
+          <input type="password" id="cfg-pw-admin" placeholder="Nova palavra-passe">
+        </div>
+        <div class="field">
+          <label for="cfg-pw-campo">Novo código da equipa de campo (deixe vazio para não mudar)</label>
+          <input type="text" id="cfg-pw-campo" placeholder="Novo código de campo">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-save-config">Guardar</button>
+          <button type="button" class="btn" id="btn-admin-logout-2">Sair</button>
+        </div>
+        <div id="cfg-status" class="status-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div id="admin-tab-mapa" class="hidden">
+      <div class="card">
+        <div id="map-offline-msg" class="status-box warn hidden" style="margin-bottom:10px;">
+          Sem ligação à internet ou biblioteca de mapa indisponível. Verifique a sua ligação para carregar os mosaicos do OpenStreetMap.
+        </div>
+        <div id="admin-map"></div>
+      </div>
+    </div>
+
+    <!-- ARQUIVO -->
+    <div id="admin-tab-arquivo" class="hidden">
+      <div class="card no-print">
+        <h3>Eliminar vários do arquivo</h3>
+        <div class="btn-row">
+          <select id="archive-del-age" style="min-height:42px; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);">
+            <option value="30">Arquivados há mais de 30 dias</option>
+            <option value="60">Arquivados há mais de 60 dias</option>
+            <option value="90">Arquivados há mais de 90 dias</option>
+            <option value="all">Todos os arquivados</option>
+          </select>
+          <button type="button" class="btn btn-danger" id="btn-archive-del-many">Eliminar vários</button>
+        </div>
+      </div>
+      <div id="admin-archive-list"></div>
+    </div>
+
+    <!-- RELATÓRIO -->
+    <div id="admin-tab-relatorio" class="hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Relatório por bairro</h3>
+          <select id="admin-period" style="min-height:38px; padding:4px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);">
+            <option value="all">Tudo</option>
+            <option value="today">Hoje</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="30d">Últimos 30 dias</option>
+          </select>
+        </div>
+        <div class="btn-row no-print" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-sm" id="btn-adm-csv-bairro">CSV por bairro</button>
+          <button type="button" class="btn btn-sm" id="btn-adm-csv-todos">CSV todos os pedidos</button>
+          <button type="button" class="btn btn-sm" id="btn-adm-png">Imagem PNG</button>
+          <button type="button" class="btn btn-sm" id="btn-adm-pdf">PDF (Imprimir)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bairro</th>
+                <th>Pedidos</th>
+                <th>Pend.</th>
+                <th>Mandad.</th>
+                <th>Em rec.</th>
+                <th>Recolh.</th>
+                <th>Crít. (&ge;100%)</th>
+                <th>% méd.</th>
+                <th>h M&rarr;A</th>
+                <th>h A&rarr;C</th>
+                <th>h Rec.</th>
+                <th>h Total</th>
+              </tr>
+            </thead>
+            <tbody id="admin-report-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL DE SENHA -->
+<div id="modal-login" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 id="login-title">Entrar</h3>
+    <p id="login-desc" style="font-size:14px; color:var(--ink-muted); margin-top:0;"></p>
+    <div class="field">
+      <label for="login-pw">Palavra-passe / código de acesso</label>
+      <input type="password" id="login-pw" autocomplete="current-password">
+    </div>
+    <div id="login-error" class="status-box err hidden"></div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button type="button" class="btn" id="btn-login-cancel">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="btn-login-submit">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO -->
+<div id="modal-confirm" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 id="confirm-title">Confirmar</h3>
+    <p id="confirm-msg" style="font-size:15px;"></p>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button type="button" class="btn" id="btn-confirm-no">Cancelar</button>
+      <button type="button" class="btn btn-danger" id="btn-confirm-yes">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE FOTO AMPLIADA -->
+<div id="modal-photo" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:640px; padding:12px;">
+    <img id="modal-photo-img" src="" alt="Foto do contentor" style="width:100%; border-radius:8px; display:block;">
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-sm" id="btn-close-photo">Fechar</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-const BAIRROS=["Central","Bombeiros","25 de Setembro","1.º de Maio","Limoeiros","Militar","Muatala","Mutauanha","Muhala","Namutequeliua","Muahivire","Namicopo","Mutava-Rex","Napipine","Carrupeia","Natikiri","Marrupaniua","Marrere"];
-const CFG=(()=>{try{return JSON.parse(localStorage.getItem("cfg"))||{}}catch(e){return{}}})();
-CFG.admin=CFG.admin||"admin123";CFG.campo=CFG.campo||"CAMPO2026";
-CFG.bio=CFG.bio||"João Celestino é geólogo e vive em Nampula-cidade. É Técnico em Geologia e Técnico Auxiliar em Mineração (Instituto Médio de Geologia e Minas de Moatize) e tem formação em Modelação 3D e em Modelagem Espacial de Riscos Ambientais com SIG. Criou esta ferramenta para ajudar Nampula a manter as ruas limpas, usando a localização e os dados para decidir melhor onde e quando recolher o lixo.";
-const saveCfg=()=>{try{localStorage.setItem("cfg",JSON.stringify(CFG))}catch(e){}};
-const ESTADOS=["Reportado","Mandado recolher","Em recolha","Recolhido"];
-const COR=["#c0392b","#d9822b","#c99700","#2f7d46"];
-let intro=!localStorage.getItem("intro"),tab=0,rows=[],PW="",role="",adminOk=false,campoOk=false,pct=50,foto=null,pos=null,msg="";
-function LS0(){try{return JSON.parse(localStorage.getItem("rep")||"[]")}catch(e){return[]}}
-const $=s=>document.querySelector(s);
-const LS={get(){try{return JSON.parse(localStorage.getItem("rep")||"[]")}catch(e){return[]}},set(v){try{localStorage.setItem("rep",JSON.stringify(v))}catch(e){}}};
-draw();
-const URL_API="https://script.google.com/macros/s/AKfycbxTGFkUwH_wNcJxidHLcnFAYlK_ZnYV1reojVLDQL5gYhNvYftCq_nKj3OVSHe4couXaQ/exec";
-async function api(b){try{const r=await fetch(URL_API,{method:"POST",body:JSON.stringify({...b,pw:PW})});const j=await r.json();if(j.ok)load(true);return j.ok}catch(e){return false}}
-let vistos=null,ac=null;
-function bip(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.2;o.start();setTimeout(()=>o.stop(),350)}catch(e){}}
-function detetar(){
-  const novos=vistos?rows.filter(r=>r.estado==="Reportado"&&!vistos.has(r.id)):[];
-  vistos=new Set(rows.map(r=>r.id));
-  if(!novos.length)return;
-  const m=novos.slice().sort((a,b)=>b.pct-a.pct)[0],el=$("#alerta");
-  document.title="("+novos.length+") Novo aviso · Contentores Nampula";
-  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
-  bip();
-  el.style.display="block";el.innerHTML="🔔 Novo aviso: <b>"+m.bairro+"</b> "+(m.pct>=125?"transbordando":m.pct+"%")+(novos.length>1?" (+"+(novos.length-1)+")":"");
+"use strict";
+
+/* ============================================================================
+   CONFIGURAÇÃO PRINCIPAL (COLE AQUI O URL DO GOOGLE APPS SCRIPT)
+   ============================================================================ */
+const URL_API = "COLE_AQUI_O_URL_DO_APPS_SCRIPT";
+const RAIO = 150; // Raio em metros para agrupar pedidos no mesmo bairro e estado
+
+const BAIRROS = [
+  "Central", "Bombeiros", "25 de Setembro", "1.º de Maio", "Limoeiros",
+  "Militar", "Muatala", "Mutauanha", "Muhala", "Namutequeliua",
+  "Muahivire", "Namicopo", "Mutava-Rex", "Napipine", "Carrupeia",
+  "Natikiri", "Marrupaniua", "Marrere"
+];
+
+const app = {
+  role: "morador", // "morador" | "campo" | "admin"
+  pw: "",
+  rows: [],
+  knownIds: new Set(),
+  newAlertCount: 0,
+  pollTimer: null,
+  selectedPct: null,
+  fotoBase64: "",
+  coords: null, // { lat, lng, acc }
+  gpsWatchId: null,
+  gpsTimeout: null,
+  map: null,
+  mapLayer: null,
+  mapInitialized: false,
+  confirmCb: null,
+  pendingLoginRole: null
+};
+
+const $ = id => document.getElementById(id);
+
+function apiConfigurada() {
+  return URL_API && !URL_API.includes("COLE_AQUI") && URL_API.startsWith("http");
 }
-async function load(quiet){try{const r=await fetch(URL_API+"?pw="+encodeURIComponent(PW));const j=await r.json();rows=(j.rows||[]).sort((a,b)=>(a.estado==="Recolhido")-(b.estado==="Recolhido")||b.pct-a.pct||a.ts-b.ts);role=j.role||"";if(adminOk&&role==="admin")detetar()}catch(e){if(!quiet)msg="Sem ligação ao servidor."}
-  if(!quiet||(tab!==0&&!intro))draw()}
-async function upd(id,estado){await api({action:"estado",id,estado})}
-let wid=null;
-function pegarGPS(){
-  if(!navigator.geolocation){msg="Este navegador não suporta localização. Abra o link no Chrome ou no Safari.";draw();return}
-  if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}
-  let best=null;
-  msg="A obter a localização exata… aguarde até 40 segundos e, se possível, fique ao ar livre.";draw();
-  const parar=()=>{if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}};
-  const fecha=()=>{parar();
-    if(best&&best.coords.accuracy<=100){pos={lat:+best.coords.latitude.toFixed(6),lng:+best.coords.longitude.toFixed(6),acc:Math.round(best.coords.accuracy)};msg="✅ Localização obtida (precisão de cerca de "+pos.acc+" m).";}
-    else msg=best?"A localização está pouco precisa (cerca de "+Math.round(best.coords.accuracy)+" m). Vá para um sítio aberto, ligue a localização precisa e toque outra vez.":"Não foi possível obter a localização. Ligue a localização do telemóvel e, se abriu o link pelo WhatsApp ou Facebook, abra-o no Chrome ou no Safari.";
-    draw()};
-  const tm=setTimeout(fecha,40000);
-  wid=navigator.geolocation.watchPosition(p=>{if(!best||p.coords.accuracy<best.coords.accuracy)best=p;if(p.coords.accuracy<=30){clearTimeout(tm);fecha()}},e=>{if(e.code===1){clearTimeout(tm);parar();msg="Localização bloqueada. Permita a localização para este site, nas definições do navegador e do telemóvel, e tente outra vez.";draw()}},{enableHighAccuracy:true,timeout:30000,maximumAge:0});
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
-function reduzir(file){
-  const img=new Image,url=URL.createObjectURL(file);
-  img.onload=()=>{const k=Math.min(1,520/img.width),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);foto=c.toDataURL("image/jpeg",.6);URL.revokeObjectURL(url);draw()};
-  img.src=url;
+
+function formatarPct(pct) {
+  const n = Number(pct) || 0;
+  return n >= 125 ? "Transbordando" : (n + "%");
 }
-async function enviar(){
-  const b=$("#bairro").value;
-  if(!b||!pos||!foto){msg="Falta bairro, foto ou localização.";draw();return}
-  msg="A enviar…";draw();if(!await api({action:"novo",bairro:b,pct,lat:pos.lat,lng:pos.lng,foto})){msg="Falhou. Verifique a internet e tente de novo.";draw();return}
-  foto=null;pos=null;msg="✅ Reporte enviado. Obrigado!";draw();
+
+function classeUrgencia(pct, estado) {
+  if (estado === "Recolhido") return { card: "urg-green", tag: "tag-green", hex: "#2f7d46" };
+  const n = Number(pct) || 0;
+  if (n >= 100) return { card: "urg-red", tag: "tag-red", hex: "#c0392b" };
+  if (n >= 75) return { card: "urg-orange", tag: "tag-orange", hex: "#d9822b" };
+  return { card: "urg-yellow", tag: "tag-yellow", hex: "#c99700" };
 }
-const fmt=t=>new Date(t).toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-const maps=r=>"https://www.google.com/maps?q="+r.lat+","+r.lng;
-const urg=p=>p>=100?"#c0392b":p>=75?"#d9822b":"#c99700";
-function item(r,acoes){const uc=r.estado==="Recolhido"?"#2f7d46":urg(r.pct);
-  return `<div class="card" style="border-left:6px solid ${uc}"><b>${r.bairro}</b> <span class="tag" style="background:${uc}">${r.pct>=125?"Transbordando":r.pct+"%"}</span>${r.n>1?` <span class="tag" style="background:#5b695e">${r.n} avisos</span>`:""} <span class="tag" style="background:${COR[ESTADOS.indexOf(r.estado)]}">${r.estado}</span>
-  <div class="m">${fmt(r.ts)} · ${r.lat}, ${r.lng}</div>${r.foto?`<img class="f" src="${r.foto}">`:""}
-  <a class="sm" href="${maps(r)}" target="_blank" rel="noopener">📍 Ver no Google Maps</a>${acoes||""}</div>`;
+
+function formatarDataHora(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString("pt-PT", {
+    timeZone: "Africa/Maputo",
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
 }
-function vMorador(){
-  return `<div class="card"><label>1. Foto do contentor</label>
-  <input type="file" accept="image/*" capture="environment" id="ff">${foto?`<img class="f" src="${foto}">`:""}
-  <label>2. Localização</label><button class="sm" id="gps">📍 ${pos?pos.lat+", "+pos.lng:"Obter localização"}</button>
-  <label>3. Bairro</label><select id="bairro"><option value="">Escolher…</option>${BAIRROS.map(b=>`<option>${b}</option>`).join("")}</select>
-  <label>4. Quanto está cheio?</label><div class="pcts">${[25,50,75,100,125].map(p=>`<button data-p="${p}" class="${p===pct?"on":""}">${p===125?"Transb.":p+"%"}</button>`).join("")}</div>
-  <button class="big" id="env">Enviar reporte</button><p class="m">${msg}</p></div>`;
+
+function horasEntre(isoA, isoB) {
+  if (!isoA || !isoB) return null;
+  const a = new Date(isoA).getTime();
+  const b = new Date(isoB).getTime();
+  if (isNaN(a) || isNaN(b) || b < a) return null;
+  return (b - a) / 3600000;
 }
-let ctab=0;
-const perSel=()=>`<label>Período</label><select id="per">${["Tudo","Hoje","Últimos 7 dias","Últimos 30 dias"].map((x,i)=>`<option value="${i}" ${i===per?"selected":""}>${x}</option>`).join("")}</select>`;
-const HC=["Bairro","Aguardam","Em recolha","Recolhidos","h Recolha","h Mandado→Recolhido"];
-function tabC(){const f=filt();return [["TOTAL",f]].concat(BAIRROS.map(b=>[b,f.filter(r=>r.bairro===b)]).filter(x=>x[1].length)).map(([b,rs])=>[b,rs.filter(r=>r.estado==="Mandado recolher").length,rs.filter(r=>r.estado==="Em recolha").length,rs.filter(r=>r.estado==="Recolhido").length,hh(rs,"tf","tr"),hh(rs,"tf","tm")])}
-function vRelCampo(){
-  const D=tabC(),td="padding:6px;border-bottom:1px solid var(--b);text-align:right;white-space:nowrap";
-  return perSel()+`<p class="m">Recolhas da equipa por bairro. Tempos em horas.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px"><tr>${HC.map((c,k)=>`<th style="${td};${k?"":"text-align:left"}">${c}</th>`).join("")}</tr>${D.map(l=>`<tr>${l.map((v,k)=>`<td style="${td};${k?"":"text-align:left;font-weight:600"}">${v===null?"–":v}</td>`).join("")}</tr>`).join("")}</table></div>
-  <button class="sm" id="c1">⬇️ CSV</button><button class="sm" id="c2">🖼 Imagem</button><button class="sm" id="c3">📄 PDF</button>`;
+
+/* Distância de Haversine em metros */
+function haversineMetros(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = x => x * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
-function vCampo(){
-  if(!campoOk)return `<div class="card"><label>Código de acesso da equipa</label><input type="password" id="cod"><button class="big" id="ok">Entrar</button><p class="m">${msg}</p></div>`;
-  const sub=`<div class="tabs"><button class="${ctab===0?"on":""}" data-c="0">Recolher</button><button class="${ctab===1?"on":""}" data-c="1">Relatório</button></div>`;
-  if(ctab===1)return sub+vRelCampo();
-  const l=agrupar(rows.filter(r=>r.estado==="Mandado recolher"||r.estado==="Em recolha"));
-  return sub+`<p class="m">${l.length} contentor(es) para recolher</p>`+(l.map(r=>item(r,r.estado==="Mandado recolher"?`<button class="sm" data-e="${(r.ids||[r.id]).join(",")}|Em recolha">🚛 Em recolha</button>`:`<button class="sm" data-e="${(r.ids||[r.id]).join(",")}|Recolhido">✅ Recolhido</button>`)).join("")||`<div class="card m">Nada para recolher.</div>`);
+
+/* Agrupamento por bairro + estado + raio <= RAIO (150 m) */
+function agruparPedidos(lista) {
+  const grupos = [];
+  for (const r of lista) {
+    let alvo = null;
+    for (const g of grupos) {
+      if (g.bairro === r.bairro && g.estado === r.estado) {
+        const d = haversineMetros(g.lat, g.lng, r.lat, r.lng);
+        if (d <= RAIO) { alvo = g; break; }
+      }
+    }
+    if (!alvo) {
+      grupos.push({
+        bairro: r.bairro,
+        estado: r.estado,
+        lat: r.lat,
+        lng: r.lng,
+        maxPct: Number(r.pct) || 0,
+        oldestTs: r.ts,
+        latestTs: r.ts,
+        latestFoto: r.foto,
+        ids: [r.id],
+        items: [r]
+      });
+    } else {
+      alvo.ids.push(r.id);
+      alvo.items.push(r);
+      if ((Number(r.pct) || 0) > alvo.maxPct) alvo.maxPct = Number(r.pct) || 0;
+      if (new Date(r.ts) < new Date(alvo.oldestTs)) alvo.oldestTs = r.ts;
+      if (new Date(r.ts) >= new Date(alvo.latestTs)) {
+        alvo.latestTs = r.ts;
+        alvo.lat = r.lat;
+        alvo.lng = r.lng;
+        if (r.foto) alvo.latestFoto = r.foto;
+      }
+    }
+  }
+  // Ordenar por urgência: percentagem mais alta primeiro, depois o mais antigo
+  grupos.sort((a, b) => {
+    if (b.maxPct !== a.maxPct) return b.maxPct - a.maxPct;
+    return new Date(a.oldestTs) - new Date(b.oldestTs);
+  });
+  return grupos;
 }
-function vAdmin0(){
-  if(!adminOk)return `<div class="card"><label>Palavra-passe do administrador</label><input type="password" id="pw"><button class="big" id="adm">Entrar</button><p class="m">${msg}</p></div>`;
-  const n=i=>rows.filter(r=>r.estado===ESTADOS[i]).length;
-  const fin=rows.filter(r=>r.tf&&r.estado==="Recolhido");
-  const med=fin.length?Math.round(fin.reduce((a,r)=>a+(r.tf-r.ts),0)/fin.length/36e5*10)/10:"–";
-  return `<div class="st">${ESTADOS.map((e,i)=>`<div class="card"><b>${n(i)}</b><span class="m">${e}</span></div>`).join("")}</div>
-  <p class="m">Tempo médio até à recolha: ${med} h · <button class="sm" id="csv">⬇️ Exportar CSV (QGIS)</button></p>
-  <div class="card"><b>Definições</b><label>Nova palavra-passe do administrador</label><input type="text" id="np"><label>Novo código da equipa de campo</label><input type="text" id="nc" placeholder="deixe vazio para manter"><button class="big" id="sv">Guardar</button><button class="sm" id="out">Sair</button><p class="m">${msg}</p></div>`+
-  agrupar(rows.filter(r=>r.estado!=="Recolhido")).map(r=>item(r,(r.estado==="Reportado"?`<button class="sm" data-e="${(r.ids||[r.id]).join(",")}|Mandado recolher">📢 Mandar recolher</button>`:"")+(r.estado!=="Recolhido"?`<button class="sm" data-e="${(r.ids||[r.id]).join(",")}|Recolhido">✅ Recolhido</button>`:"")+`<button class="sm" data-del="${(r.ids||[r.id]).join(",")}">🗑 Eliminar</button>`)).join("");
+
+/* ============================================================================
+   NAVEGAÇÃO E MENU LATERAL
+   ============================================================================ */
+function abrirMenu() {
+  $("drawer-backdrop").classList.remove("hidden");
+  $("drawer-panel").classList.remove("hidden");
 }
-let atab=0,per=0;
-const DIAS=[0,1,7,30],COLS=["Pedidos","Pendentes","Mandados ao campo","Em recolha","Recolhidos","Críticos (≥100%)","% médio","h Morador→Admin","h Admin→Campo","h Recolha","h Total"];
-function filt(){const d=DIAS[per];return d?rows.filter(r=>r.ts>=Date.now()-d*864e5):rows}
-const hh=(rs,b,a)=>{const x=rs.filter(r=>r[b]&&r[a]).map(r=>r[b]-r[a]);return x.length?Math.round(x.reduce((p,q)=>p+q,0)/x.length/36e5*10)/10:null};
-function est(rs){return [rs.length,rs.filter(r=>r.estado==="Reportado").length,rs.filter(r=>r.tm).length,rs.filter(r=>r.estado==="Em recolha").length,rs.filter(r=>r.estado==="Recolhido").length,rs.filter(r=>r.pct>=100).length,rs.length?Math.round(rs.reduce((a,r)=>a+r.pct,0)/rs.length):null,hh(rs,"tm","ts"),hh(rs,"tr","tm"),hh(rs,"tf","tr"),hh(rs,"tf","ts")]}
-function tabela(){const f=filt();return [["TOTAL",f]].concat(BAIRROS.map(b=>[b,f.filter(r=>r.bairro===b)]).filter(x=>x[1].length)).map(([b,rs])=>[b].concat(est(rs)))}
-function dl(n,t){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=n;a.click()}
-function vRelAdm(){
-  const T=tabela(),td="padding:6px;border-bottom:1px solid var(--b);text-align:right;white-space:nowrap";
-  return `<label>Período</label><select id="per">${["Tudo","Hoje","Últimos 7 dias","Últimos 30 dias"].map((x,i)=>`<option value="${i}" ${i===per?"selected":""}>${x}</option>`).join("")}</select>
-  <p class="m">Pedidos, mandados ao campo e recolhas por bairro. Tempos em horas.</p>
-  <div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px"><tr><th style="${td};text-align:left">Bairro</th>${COLS.map(c=>`<th style="${td}">${c}</th>`).join("")}</tr>
-  ${T.map(l=>`<tr><td style="${td};text-align:left"><b>${l[0]}</b></td>${l.slice(1).map(v=>`<td style="${td}">${v===null?"–":v}</td>`).join("")}</tr>`).join("")}</table></div>
-  <button class="sm" id="dl1">⬇️ Relatório por bairro (CSV)</button><button class="sm" id="dl2">⬇️ Todos os pedidos (CSV)</button><button class="sm" id="dl3">🖼 Imagem</button><button class="sm" id="dl4">📄 PDF</button>`;
+
+function fecharMenu() {
+  $("drawer-backdrop").classList.add("hidden");
+  $("drawer-panel").classList.add("hidden");
 }
-const RAIO=150;
-const dist=(a,b)=>{const t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dg=t(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dg/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
-function agrupar(l){
-  const gs=[];
-  l.forEach(r=>{const g=gs.find(g=>g.estado===r.estado&&g.bairro===r.bairro&&dist(g.rep,r)<=RAIO);
-    if(g){g.ids.push(r.id);g.n++;if(r.pct>g.pct)g.pct=r.pct;if(r.ts>g.rep.ts)g.rep=r}
-    else gs.push({estado:r.estado,bairro:r.bairro,ids:[r.id],n:1,pct:r.pct,rep:r})});
-  return gs.map(g=>({...g.rep,pct:g.pct,ids:g.ids,n:g.n})).sort((a,b)=>b.pct-a.pct||a.ts-b.ts);
+
+function mostrarVista(nome) {
+  ["view-intro", "view-morador", "view-campo", "view-admin"].forEach(id => $(id).classList.add("hidden"));
+  if (nome === "intro" || nome === "sobre") $("view-intro").classList.remove("hidden");
+  else if (nome === "morador") $("view-morador").classList.remove("hidden");
+  else if (nome === "campo") $("view-campo").classList.remove("hidden");
+  else if (nome === "admin") $("view-admin").classList.remove("hidden");
+
+  document.querySelectorAll(".drawer-item").forEach(b => {
+    b.classList.toggle("active", b.dataset.nav === nome);
+  });
+
+  $("role-indicator").textContent =
+    app.role === "admin" ? "Administrador" : (app.role === "campo" ? "Equipa de campo" : "Morador");
 }
-let mapa=null,mapView=null;
-function vMapa(){
-  return `<div id="map" style="height:430px;border-radius:12px;border:1px solid var(--b);margin-bottom:8px"></div><p class="m">Vermelho: 100% ou mais · Laranja: 75% · Amarelo: 50% ou menos. Avisos a menos de ${RAIO} m aparecem juntos. Toque num ponto para ver os detalhes.</p>`;
+
+/* ============================================================================
+   MORADOR: FOTO (<= 520px JPEG 0.6) E GPS (watchPosition)
+   ============================================================================ */
+function reduzirFoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Não foi possível ler a fotografia."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Ficheiro de imagem inválido."));
+      img.onload = () => {
+        const maxW = 520;
+        const escala = img.width > maxW ? (maxW / img.width) : 1;
+        const w = Math.round(img.width * escala);
+        const h = Math.round(img.height * escala);
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL("image/jpeg", 0.6));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
-function iniciarMapa(){
-  const el=$("#map");if(!el)return;
-  if(typeof L==="undefined"){el.innerHTML='<p class="m" style="padding:16px">Mapa indisponível. Verifique a ligação à internet.</p>';return}
-  if(mapa){mapa.remove();mapa=null}
-  const pts=agrupar(rows.filter(r=>r.estado!=="Recolhido"&&r.lat&&r.lng)),cs=[];
-  mapa=L.map(el).setView(mapView?mapView.c:[-15.1165,39.2666],mapView?mapView.z:13);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mapa);
-  pts.forEach(r=>{L.circleMarker([r.lat,r.lng],{radius:11,color:"#ffffff",weight:2,fillColor:urg(r.pct),fillOpacity:.95}).addTo(mapa).bindPopup(`<b>${r.bairro}</b><br>${r.pct>=125?"Transbordando":r.pct+"%"} · ${r.estado}${r.n>1?"<br>"+r.n+" avisos":""}<br><a href="${maps(r)}" target="_blank" rel="noopener">Ver no Google Maps</a>`);cs.push([r.lat,r.lng])});
-  if(!mapView&&cs.length)mapa.fitBounds(cs,{padding:[30,30],maxZoom:16});
-  mapa.on("moveend",()=>{const c=mapa.getCenter();mapView={c:[c.lat,c.lng],z:mapa.getZoom()}});
+
+function pararGps() {
+  if (app.gpsWatchId !== null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(app.gpsWatchId);
+    app.gpsWatchId = null;
+  }
+  if (app.gpsTimeout) {
+    clearTimeout(app.gpsTimeout);
+    app.gpsTimeout = null;
+  }
 }
-function vArq(){
-  const l=rows.filter(r=>r.estado==="Recolhido").sort((a,b)=>(b.tf||b.ts)-(a.tf||a.ts));
-  return `<p class="m">${l.length} pedido(s) arquivado(s). Continuam a contar nos relatórios.</p>
-  <div class="card"><label>Eliminar vários</label><select id="olds"><option value="30">Arquivados há mais de 30 dias</option><option value="60">Arquivados há mais de 60 dias</option><option value="90">Arquivados há mais de 90 dias</option><option value="0">Todos os arquivados</option></select><button class="big" id="delmany" style="background:var(--r)">Eliminar vários</button></div>`+(l.map(r=>item(r,`<button class="sm" data-del="${(r.ids||[r.id]).join(",")}">🗑 Eliminar</button>`)).join("")||`<div class="card m">O arquivo está vazio.</div>`);
+
+function obterLocalizacao() {
+  const box = $("gps-status");
+  box.className = "status-box";
+  box.classList.remove("hidden");
+
+  if (!navigator.geolocation) {
+    box.className = "status-box err";
+    box.textContent = "Localização indisponível neste navegador. Abra este link directamente no Chrome ou no Safari (e não dentro do WhatsApp ou Facebook).";
+    return;
+  }
+
+  pararGps();
+  let melhor = null;
+  const btn = $("btn-get-gps");
+  btn.disabled = true;
+  btn.textContent = "A procurar sinal GPS…";
+  box.textContent = "A obter localização de alta precisão (pode demorar até 40 segundos)…";
+
+  const concluir = () => {
+    pararGps();
+    btn.disabled = false;
+    btn.textContent = "Actualizar localização";
+    if (!melhor) {
+      box.className = "status-box err";
+      box.textContent = "Não foi possível obter coordenadas. Active o GPS do telemóvel e abra o link no Chrome ou Safari (fora do WhatsApp/Facebook).";
+      return;
+    }
+    if (melhor.acc > 100) {
+      app.coords = null;
+      box.className = "status-box warn";
+      box.textContent = `Localização pouco precisa (cerca de ${Math.round(melhor.acc)} m). Vá para um local mais aberto perto do contentor e tente novamente (precisamos de 100 m ou menos).`;
+      return;
+    }
+    app.coords = melhor;
+    box.className = "status-box ok";
+    box.textContent = `Localização obtida (precisão de cerca de ${Math.round(melhor.acc)} m).`;
+  };
+
+  app.gpsTimeout = setTimeout(concluir, 40000);
+
+  app.gpsWatchId = navigator.geolocation.watchPosition(
+    pos => {
+      const { latitude, longitude, accuracy } = pos.coords;
+      if (!melhor || accuracy < melhor.acc) {
+        melhor = { lat: latitude, lng: longitude, acc: accuracy };
+      }
+      box.textContent = `A melhorar sinal GPS… (precisão actual: cerca de ${Math.round(melhor.acc)} m)`;
+      if (melhor.acc <= 30) {
+        concluir();
+      }
+    },
+    err => {
+      pararGps();
+      btn.disabled = false;
+      btn.textContent = "Obter localização";
+      box.className = "status-box err";
+      if (err.code === 1) {
+        box.textContent = "Localização bloqueada. Permita o acesso ao GPS nas definições do navegador ou abra o link no Chrome ou no Safari (e não dentro do WhatsApp ou Facebook).";
+      } else {
+        box.textContent = "Localização indisponível de momento. Active o GPS e abra o link directamente no Chrome ou no Safari.";
+      }
+    },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 40000 }
+  );
 }
-function vAdmin(){
-  if(!adminOk)return vAdmin0();
-  const t=["Ativos","Mapa","Arquivo","Relatório"].map((n,k)=>`<button class="${atab===k?"on":""}" data-a="${k}">${n}</button>`).join("");
-  return `<div class="tabs">${t}</div>`+[vAdmin0,vMapa,vArq,vRelAdm][atab]();
+
+async function enviarReporteMorador() {
+  const st = $("send-status");
+  st.className = "status-box";
+  st.classList.remove("hidden");
+
+  if (!apiConfigurada()) {
+    st.className = "status-box err";
+    st.textContent = "Servidor ainda não configurado (falta colocar o URL do Apps Script em URL_API no index.html).";
+    return;
+  }
+  if (!app.fotoBase64) {
+    st.className = "status-box err";
+    st.textContent = "Por favor, tire ou escolha uma foto do contentor.";
+    return;
+  }
+  if (!app.coords) {
+    st.className = "status-box err";
+    st.textContent = "É obrigatório obter a localização GPS antes de enviar.";
+    return;
+  }
+  const bairro = $("select-bairro").value;
+  if (!bairro) {
+    st.className = "status-box err";
+    st.textContent = "Escolha o bairro do contentor.";
+    return;
+  }
+  if (!app.selectedPct) {
+    st.className = "status-box err";
+    st.textContent = "Indique quanto o contentor está cheio (25%, 50%, 75%, 100% ou Transb.).";
+    return;
+  }
+
+  const btn = $("btn-send-report");
+  btn.disabled = true;
+  st.textContent = "A enviar…";
+
+  try {
+    const res = await fetch(URL_API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        acao: "novo",
+        bairro: bairro,
+        pct: app.selectedPct,
+        lat: app.coords.lat,
+        lng: app.coords.lng,
+        fotoBase64: app.fotoBase64
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.erro || "Falha ao enviar.");
+
+    st.className = "status-box ok";
+    st.textContent = "Reporte enviado. Obrigado!";
+    app.fotoBase64 = "";
+    app.coords = null;
+    app.selectedPct = null;
+    $("input-foto").value = "";
+    $("foto-preview").classList.add("hidden");
+    $("foto-status").classList.add("hidden");
+    $("gps-status").classList.add("hidden");
+    $("btn-get-gps").textContent = "Obter localização";
+    $("select-bairro").value = "";
+    document.querySelectorAll(".pct-btn").forEach(b => b.classList.remove("selected"));
+  } catch (err) {
+    st.className = "status-box err";
+    st.textContent = "Erro ao enviar: " + err.message;
+  } finally {
+    btn.disabled = false;
+  }
 }
-const HA=["Bairro","Pedidos","Pend.","Mandad.","Em rec.","Recolh.","Crít.","% méd.","h M→A","h A→C","h Rec.","h Total"];
-function toImg(t,head,data){
-  const cw=[150].concat(head.slice(1).map(()=>76)),W=cw.reduce((a,b)=>a+b,0)+40,H=110+data.length*30;
-  const c=document.createElement("canvas");c.width=W*2;c.height=H*2;const x=c.getContext("2d");x.scale(2,2);
-  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textAlign="left";x.fillStyle="#1b2a1e";x.font="bold 18px sans-serif";x.fillText(t,20,34);
-  x.font="12px sans-serif";x.fillStyle="#5f6d62";x.fillText("Contentores de Nampula · "+new Date().toLocaleString("pt-PT")+" · "+["Todo o período","Hoje","Últimos 7 dias","Últimos 30 dias"][per],20,56);
-  let y=84;[head].concat(data).forEach((row,i)=>{
-    if(i===0){x.fillStyle="#2f7d46";x.fillRect(20,y-18,W-40,28)}else if(i%2===0){x.fillStyle="#f2f5f0";x.fillRect(20,y-18,W-40,28)}
-    let px=20;row.forEach((v,j)=>{x.fillStyle=i===0?"#fff":"#1b2a1e";x.font=(i<2?"bold ":"")+"11px sans-serif";x.textAlign=j?"right":"left";x.fillText(v===null?"–":String(v),j?px+cw[j]-8:px+8,y);px+=cw[j]});y+=30});
-  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="relatorio.png";a.click();
+
+/* ============================================================================
+   AUTENTICAÇÃO, CONSULTA A CADA 10 SEGUNDOS E ALERTA SONORO/VISUAL
+   ============================================================================ */
+function tocarBip() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    gain.gain.value = 0.14;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.22);
+  } catch (_) {}
 }
-function toPdf(t,head,data){
-  const w=window.open("","_blank");if(!w){alert("Permita janelas pop-up para gerar o PDF.");return}
-  w.document.write(`<title>${t}</title><body style="font-family:sans-serif"><h2>${t}</h2><p>Contentores de Nampula · ${new Date().toLocaleString("pt-PT")}</p><table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;font-size:12px"><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${data.map(r=>`<tr>${r.map(v=>`<td>${v===null?"–":v}</td>`).join("")}</tr>`).join("")}</table><p style="font-size:12px">Para guardar em PDF, escolha "Guardar como PDF" na impressão.</p>`);
-  w.document.close();w.focus();setTimeout(()=>w.print(),300);
+
+async function consultarServidor(primeiraVez = false) {
+  if (!app.pw || (app.role !== "admin" && app.role !== "campo")) return;
+  if (!apiConfigurada()) return;
+
+  try {
+    const res = await fetch(`${URL_API}?pw=${encodeURIComponent(app.pw)}&_t=${Date.now()}`);
+    const data = await res.json();
+    if (!data.ok || data.role === "public") return;
+
+    const novasLinhas = Array.isArray(data.rows) ? data.rows : [];
+    if (primeiraVez) {
+      app.knownIds = new Set(novasLinhas.map(r => r.id));
+    } else if (app.role === "admin") {
+      const novos = novasLinhas.filter(r => !app.knownIds.has(r.id) && r.estado === "Reportado");
+      if (novos.length > 0) {
+        novos.forEach(r => app.knownIds.add(r.id));
+        const ultimo = novos[novos.length - 1];
+        app.newAlertCount += novos.length;
+        $("admin-alert-text").textContent = `Novo aviso: ${ultimo.bairro} ${formatarPct(ultimo.pct)}`;
+        $("admin-alert-banner").classList.remove("hidden");
+        document.title = `(${app.newAlertCount}) Novo aviso — Contentores de Nampula`;
+        tocarBip();
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+      novasLinhas.forEach(r => app.knownIds.add(r.id));
+    }
+
+    app.rows = novasLinhas;
+    if (app.role === "admin") renderAdmin();
+    else if (app.role === "campo") renderCampo();
+  } catch (_) {}
 }
-function exportar(){
-  const h="bairro,percentagem,lat,lng,data,estado\n"+rows.map(r=>[r.bairro,r.pct,r.lat,r.lng,new Date(r.ts).toISOString(),r.estado].join(",")).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/csv"}));a.download="reportes.csv";a.click();
+
+function iniciarPolling() {
+  pararPolling();
+  if (app.role === "admin" || app.role === "campo") {
+    app.pollTimer = setInterval(() => consultarServidor(false), 10000);
+  }
 }
-function avg(a){return a.length?(Math.round(a.reduce((x,y)=>x+y,0)/a.length/36e5*10)/10)+" h":"–"}
-const gap=(rs,b,a)=>avg(rs.filter(r=>r[b]&&r[a]).map(r=>r[b]-r[a]));
-function linhas(){return [["Todos os bairros",rows]].concat(BAIRROS.map(b=>[b,rows.filter(r=>r.bairro===b)]).filter(x=>x[1].length)).map(([b,rs])=>({b,n:rs.length,p:rs.filter(r=>r.estado!=="Recolhido").length,a:gap(rs,"tm","ts"),c:gap(rs,"tr","tm"),d:gap(rs,"tf","tr"),t:gap(rs,"tf","ts")}))}
-function vRel(){
-  const L=linhas();
-  if(!rows.length)return `<div class="card m">Ainda não há reportes.</div>`;
-  return `<p class="m">Tempos médios entre cada etapa, por bairro. Dados abertos para todos.</p><button class="sm" id="csv2">⬇️ Exportar relatório (CSV)</button>`+L.map(l=>`<div class="card"><b>${l.b}</b> <span class="m">· ${l.n} reporte(s) · ${l.p} pendente(s)</span>
-  <div class="m">① Morador → Admin manda recolher: <b>${l.a}</b></div>
-  <div class="m">② Admin → Campo inicia: <b>${l.c}</b></div>
-  <div class="m">③ Campo: recolha concluída: <b>${l.d}</b></div>
-  <div style="margin-top:6px">Tempo total (reporte → recolhido): <b>${l.t}</b></div></div>`).join("");
+
+function pararPolling() {
+  if (app.pollTimer) {
+    clearInterval(app.pollTimer);
+    app.pollTimer = null;
+  }
 }
-function vIntro(){
-  return `<div class="card"><b style="font-size:18px">Bem-vindo</b>
-  <p class="m">Quem criou</p><p style="margin:0"><b style="font-size:17px">João Celestino</b></p><div style="margin:6px 0">${["Natural de Nampula","Geólogo","Modelador 3D","Técnico de SIG"].map(t=>`<span class="tag" style="background:var(--g);margin:0 6px 6px 0">${t}</span>`).join("")}</div><p>Jovem com muita vontade de aprofundar os seus conhecimentos em geociências e ambiente. Criou esta ferramenta para ajudar Nampula a manter as ruas limpas, usando a localização e os dados para decidir melhor onde e quando recolher o lixo.</p>
-  <p class="m">Objectivos</p><ul><li>Evitar lixo espalhado na rua quando os contentores enchem.</li><li>Avisar rapidamente a equipa, com foto e localização exata.</li><li>Dar transparência: medir quanto tempo demora cada etapa, bairro a bairro.</li></ul>
-  <p class="m">Recomendações aos moradores</p><ul><li>Tire a foto junto ao contentor, com o contentor e o lixo à volta bem visíveis.</li><li>Ative a localização do telemóvel antes de enviar.</li><li>Faça um reporte por contentor por dia; não repita.</li><li>Deite o lixo dentro do contentor e nunca queime.</li></ul>
-  <p class="m">Quando alertar</p><ul><li><b>75%:</b> quase cheio, bom momento para avisar.</li><li><b>100%:</b> cheio, avise já.</li><li><b>Transbordando:</b> urgente, há lixo no chão.</li></ul>
-  <p class="m">Esta aplicação não serve para emergências de saúde ou segurança.</p>
-  <button class="big" id="go">Começar</button></div>`;
+
+function sairPerfil() {
+  pararPolling();
+  app.role = "morador";
+  app.pw = "";
+  app.rows = [];
+  app.knownIds.clear();
+  app.newAlertCount = 0;
+  document.title = "Contentores de Nampula";
+  $("admin-alert-banner").classList.add("hidden");
+  mostrarVista("morador");
 }
-function draw(){
-  [0,1,2].forEach(i=>$("#t"+i).className=i===tab?"on":"");document.querySelector(".tabs").style.display="none";
-  const keep=$("#bairro")?$("#bairro").value:"";
-  $("#v").innerHTML=intro?vIntro():[vMorador,vCampo,vAdmin][tab]();
-  const go=$("#go");if(go)go.onclick=()=>{intro=false;try{localStorage.setItem("intro","1")}catch(e){}draw()};
-  const c2=$("#csv2");if(c2)c2.onclick=()=>{const h="bairro,reportes,pendentes,morador_ate_admin,admin_ate_campo,recolha,total\n"+linhas().map(l=>[l.b,l.n,l.p,l.a,l.c,l.d,l.t].join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/csv"}));a.download="relatorio.csv";a.click()};
-  if($("#bairro"))$("#bairro").value=keep;
-  const g=$("#gps");if(g)g.onclick=pegarGPS;
-  const ff=$("#ff");if(ff)ff.onchange=e=>e.target.files[0]&&reduzir(e.target.files[0]);
-  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pct=+b.dataset.p;draw()});
-  const e=$("#env");if(e)e.onclick=enviar;
-  const ok=$("#ok");if(ok)ok.onclick=async()=>{PW=$("#cod").value;await load(true);if(role==="campo"||role==="admin"){campoOk=true;msg=""}else{msg="Código errado.";PW=""}draw()};
-  document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const[i,s]=b.dataset.e.split("|");(async()=>{for(const x of i.split(","))await upd(x,s)})()});
-  const c=$("#csv");if(c)c.onclick=exportar;
-  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{atab=+b.dataset.a;draw()});
-  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ctab=+b.dataset.c;draw()});
-  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const ids=b.dataset.del.split(",");if(confirm("Eliminar "+(ids.length>1?"estes "+ids.length+" avisos":"este pedido")+"? Deixa de contar nos relatórios."))api({action:"apagar",ids})});
-  const dm=$("#delmany");if(dm)dm.onclick=()=>{const n=+$("#olds").value,lim=Date.now()-n*864e5,ids=rows.filter(r=>r.estado==="Recolhido"&&(n===0||(r.tf||r.ts)<lim)).map(r=>r.id);if(!ids.length){alert("Não há pedidos nesse critério.");return}if(confirm("Eliminar "+ids.length+" pedido(s) arquivado(s)? Deixam de contar nos relatórios. Exporte o CSV antes, se quiser guardar."))api({action:"apagar",ids})};
-  const i3=$("#dl3");if(i3)i3.onclick=()=>toImg("Relatório por bairro",HA,tabela());
-  const i4=$("#dl4");if(i4)i4.onclick=()=>toPdf("Relatório por bairro",HA,tabela());
-  const k1=$("#c1");if(k1)k1.onclick=()=>dl("relatorio_campo.csv",HC.join(",")+"\n"+tabC().map(l=>l.map(v=>v===null?"":v).join(",")).join("\n"));
-  const k2=$("#c2");if(k2)k2.onclick=()=>toImg("Relatório da equipa de campo",HC,tabC());
-  const k3=$("#c3");if(k3)k3.onclick=()=>toPdf("Relatório da equipa de campo",HC,tabC());
-  if($("#map"))iniciarMapa();
-  const pe=$("#per");if(pe)pe.onchange=()=>{per=+pe.value;draw()};
-  const d1=$("#dl1");if(d1)d1.onclick=()=>dl("relatorio_bairros.csv",["bairro"].concat(COLS).join(",")+"\n"+tabela().map(l=>l.map(v=>v===null?"":v).join(",")).join("\n"));
-  const d2=$("#dl2");if(d2)d2.onclick=()=>{const t=x=>x?new Date(x).toISOString():"";const h=(a,b)=>a&&b?Math.round((a-b)/36e5*100)/100:"";dl("pedidos.csv","id,bairro,pct,lat,lng,estado,data_pedido,data_mandado,data_inicio_recolha,data_recolhido,h_total\n"+filt().map(r=>[r.id,r.bairro,r.pct,r.lat,r.lng,r.estado,t(r.ts),t(r.tm),t(r.tr),t(r.tf),h(r.tf,r.ts)].join(",")).join("\n"))};
-  const ad=$("#adm");if(ad)ad.onclick=async()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}vistos=null;PW=$("#pw").value;await load(true);if(role==="admin"){adminOk=true;msg=""}else{msg="Palavra-passe errada.";PW=""}draw()};
-  const sv=$("#sv");if(sv)sv.onclick=async()=>{const p=$("#np").value.trim(),k=$("#nc").value.trim();const ok=await api({action:"config",admin:p,campo:k});if(ok&&p)PW=p;msg=ok?"✅ Guardado.":"Falhou.";draw()};
-  const ot=$("#out");if(ot)ot.onclick=()=>{adminOk=false;msg="";draw()};
+
+function abrirModalLogin(alvo) {
+  app.pendingLoginRole = alvo;
+  $("login-title").textContent = alvo === "admin" ? "Entrar como Administrador" : "Entrar como Equipa de campo";
+  $("login-desc").textContent = alvo === "admin"
+    ? "Introduza a palavra-passe do administrador."
+    : "Introduza o código de acesso da equipa de campo.";
+  $("login-pw").value = "";
+  $("login-error").classList.add("hidden");
+  $("modal-login").classList.remove("hidden");
+  setTimeout(() => $("login-pw").focus(), 50);
 }
-[0,1,2].forEach(i=>$("#t"+i).onclick=()=>{tab=i;msg="";draw()});
-$("#burger").onclick=()=>{const m=$("#menu");m.style.display=m.style.display==="none"?"block":"none"};
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;$("#menu").style.display="none";msg="";if(g==="i")intro=true;else{intro=false;tab=+g}draw()});
-$("#alerta").onclick=()=>{$("#alerta").style.display="none";document.title="Contentores Nampula";tab=2;atab=0;draw()};
-load();setInterval(()=>{if(PW)load(true)},10000);
-</script></body></html>
+
+async function submeterLogin() {
+  const errBox = $("login-error");
+  errBox.classList.add("hidden");
+  if (!apiConfigurada()) {
+    errBox.textContent = "Servidor ainda não configurado (coloque o URL do Apps Script em URL_API no index.html).";
+    errBox.classList.remove("hidden");
+    return;
+  }
+  const pw = $("login-pw").value.trim();
+  if (!pw) {
+    errBox.textContent = "Escreva a palavra-passe.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+  const btn = $("btn-login-submit");
+  btn.disabled = true;
+  btn.textContent = "A verificar…";
+  try {
+    const res = await fetch(`${URL_API}?pw=${encodeURIComponent(pw)}&_t=${Date.now()}`);
+    const data = await res.json();
+    if (!data.ok || data.role === "public") {
+      throw new Error("Senha ou código incorrecto.");
+    }
+    if (app.pendingLoginRole === "admin" && data.role !== "admin") {
+      throw new Error("Esse código pertence à equipa de campo, não ao administrador.");
+    }
+    app.role = data.role;
+    app.pw = pw;
+    app.rows = Array.isArray(data.rows) ? data.rows : [];
+    app.knownIds = new Set(app.rows.map(r => r.id));
+    $("modal-login").classList.add("hidden");
+    mostrarVista(app.role);
+    if (app.role === "admin") renderAdmin();
+    else renderCampo();
+    iniciarPolling();
+  } catch (err) {
+    errBox.textContent = err.message;
+    errBox.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Entrar";
+  }
+}
+
+/* ============================================================================
+   ACÇÕES NO SERVIDOR (MUDAR ESTADO, ELIMINAR, CONFIG)
+   ============================================================================ */
+async function mudarEstadoGrupo(ids, novoEstado) {
+  try {
+    const res = await fetch(URL_API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ acao: "estado", pw: app.pw, ids: ids, novoEstado: novoEstado })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.erro || "Erro ao actualizar estado.");
+    await consultarServidor(true);
+  } catch (err) {
+    alert("Erro: " + err.message);
+  }
+}
+
+function pedirConfirmacao(titulo, msg, cb) {
+  $("confirm-title").textContent = titulo;
+  $("confirm-msg").textContent = msg;
+  app.confirmCb = cb;
+  $("modal-confirm").classList.remove("hidden");
+}
+
+async function apagarIds(ids) {
+  try {
+    const res = await fetch(URL_API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ acao: "apagar", pw: app.pw, ids: ids })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.erro || "Erro ao eliminar.");
+    await consultarServidor(true);
+  } catch (err) {
+    alert("Erro: " + err.message);
+  }
+}
+
+/* ============================================================================
+   RENDERIZAÇÃO DE CARTÕES, MAPA, ARQUIVO E RELATÓRIOS
+   ============================================================================ */
+function criarCartaoGrupo(g, modo) {
+  const urg = classeUrgencia(g.maxPct, g.estado);
+  const el = document.createElement("div");
+  el.className = "req-card " + urg.card;
+
+  const mapsUrl = `https://maps.google.com/?q=${Number(g.lat).toFixed(6)},${Number(g.lng).toFixed(6)}`;
+  const fotoHtml = g.latestFoto
+    ? `<img class="req-photo" src="${escapeHtml(g.latestFoto)}" alt="Foto do contentor em ${escapeHtml(g.bairro)}" loading="lazy">`
+    : `<div class="req-photo" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted);">Sem foto</div>`;
+
+  const avisosTag = g.ids.length > 1 ? `<span class="tag">${g.ids.length} avisos</span>` : `<span class="tag">1 aviso</span>`;
+
+  el.innerHTML = `
+    ${fotoHtml}
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+        <strong style="font-size:17px;">${escapeHtml(g.bairro)}</strong>
+        <span style="font-size:12.5px; color:var(--ink-muted);">${formatarDataHora(g.latestTs)}</span>
+      </div>
+      <div class="req-tags">
+        <span class="tag ${urg.tag}">${formatarPct(g.maxPct)}</span>
+        <span class="tag">${escapeHtml(g.estado)}</span>
+        ${avisosTag}
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-muted);">
+        Pedido mais antigo: ${formatarDataHora(g.oldestTs)}
+        ${g.estado === "Recolhido" && g.items[0]?.tf ? ` &middot; Recolhido: ${formatarDataHora(g.items[0].tf)}` : ""}
+      </div>
+      <div class="btn-row" data-actions></div>
+    </div>
+  `;
+
+  const imgEl = el.querySelector("img.req-photo");
+  if (imgEl) {
+    imgEl.addEventListener("click", () => {
+      $("modal-photo-img").src = g.latestFoto;
+      $("modal-photo").classList.remove("hidden");
+    });
+  }
+
+  const act = el.querySelector("[data-actions]");
+  const addBtn = (txt, cls, fn) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-sm " + cls;
+    b.textContent = txt;
+    b.addEventListener("click", fn);
+    act.appendChild(b);
+  };
+
+  if (modo === "admin_ativos") {
+    if (g.estado === "Reportado") {
+      addBtn("Mandar recolher", "btn-primary", () => mudarEstadoGrupo(g.ids, "Mandado recolher"));
+    }
+    addBtn("Recolhido", "btn-ok", () => mudarEstadoGrupo(g.ids, "Recolhido"));
+    addBtn("Eliminar", "btn-danger", () => {
+      pedirConfirmacao("Eliminar pedido(s)",
+        `Tem a certeza que quer eliminar ${g.ids.length} registo(s) de ${g.bairro}? Esta acção apaga os dados e as fotos.`,
+        () => apagarIds(g.ids));
+    });
+  } else if (modo === "campo") {
+    if (g.estado === "Mandado recolher") {
+      addBtn("Em recolha", "btn-warn", () => mudarEstadoGrupo(g.ids, "Em recolha"));
+    }
+    addBtn("Recolhido", "btn-ok", () => mudarEstadoGrupo(g.ids, "Recolhido"));
+  } else if (modo === "admin_arquivo") {
+    addBtn("Eliminar", "btn-danger", () => {
+      pedirConfirmacao("Eliminar do arquivo",
+        `Ao eliminar este registo de ${g.bairro}, ele deixará de contar nos relatórios e a foto irá para o lixo do Drive. Continuar?`,
+        () => apagarIds(g.ids));
+    });
+  }
+
+  const aMaps = document.createElement("a");
+  aMaps.href = mapsUrl;
+  aMaps.target = "_blank";
+  aMaps.rel = "noopener noreferrer";
+  aMaps.className = "btn btn-sm";
+  aMaps.textContent = "Ver no Google Maps";
+  act.appendChild(aMaps);
+
+  return el;
+}
+
+function renderAdmin() {
+  const ativos = app.rows.filter(r => r.estado !== "Recolhido");
+  const recolhidos = app.rows.filter(r => r.estado === "Recolhido");
+
+  const cntRep = ativos.filter(r => r.estado === "Reportado").length;
+  const cntMan = ativos.filter(r => r.estado === "Mandado recolher").length;
+  const cntRec = ativos.filter(r => r.estado === "Em recolha").length;
+
+  const durs = recolhidos.map(r => horasEntre(r.ts, r.tf)).filter(v => v !== null);
+  const medH = durs.length > 0 ? (durs.reduce((a, b) => a + b, 0) / durs.length).toFixed(1) + " h" : "—";
+
+  $("admin-kpis").innerHTML = `
+    <div class="kpi-box"><div class="kpi-num tabular">${cntRep}</div><div class="kpi-lbl">Reportados</div></div>
+    <div class="kpi-box"><div class="kpi-num tabular">${cntMan}</div><div class="kpi-lbl">Mandado recolher</div></div>
+    <div class="kpi-box"><div class="kpi-num tabular">${cntRec}</div><div class="kpi-lbl">Em recolha</div></div>
+    <div class="kpi-box"><div class="kpi-num tabular">${recolhidos.length}</div><div class="kpi-lbl">Recolhidos</div></div>
+    <div class="kpi-box"><div class="kpi-num tabular">${medH}</div><div class="kpi-lbl">Tempo médio até recolha</div></div>
+  `;
+
+  // Lista de activos (agrupados)
+  const gruposAtivos = agruparPedidos(ativos);
+  const listEl = $("admin-active-list");
+  listEl.innerHTML = "";
+  if (gruposAtivos.length === 0) {
+    listEl.innerHTML = `<div class="card"><p style="margin:0;color:var(--ink-muted);">Não existem pedidos activos neste momento.</p></div>`;
+  } else {
+    gruposAtivos.forEach(g => listEl.appendChild(criarCartaoGrupo(g, "admin_ativos")));
+  }
+
+  // Arquivo (Recolhido, mais recentes primeiro, individuais)
+  const arqEl = $("admin-archive-list");
+  arqEl.innerHTML = "";
+  const arqOrdenados = [...recolhidos].sort((a, b) => new Date(b.tf || b.ts) - new Date(a.tf || a.ts));
+  if (arqOrdenados.length === 0) {
+    arqEl.innerHTML = `<div class="card"><p style="margin:0;color:var(--ink-muted);">Ainda não existem pedidos arquivados.</p></div>`;
+  } else {
+    arqOrdenados.forEach(r => {
+      arqEl.appendChild(criarCartaoGrupo({
+        bairro: r.bairro, estado: r.estado, lat: r.lat, lng: r.lng,
+        maxPct: Number(r.pct) || 0, oldestTs: r.ts, latestTs: r.ts,
+        latestFoto: r.foto, ids: [r.id], items: [r]
+      }, "admin_arquivo"));
+    });
+  }
+
+  // Mapa (se visível)
+  if (!$("admin-tab-mapa").classList.contains("hidden")) {
+    renderMapaAdmin(gruposAtivos);
+  }
+
+  // Relatório Admin
+  renderRelatorioAdmin();
+}
+
+function renderMapaAdmin(gruposAtivos) {
+  const offMsg = $("map-offline-msg");
+  if (!navigator.onLine || typeof L === "undefined") {
+    offMsg.classList.remove("hidden");
+  } else {
+    offMsg.classList.add("hidden");
+  }
+  if (typeof L === "undefined") return;
+
+  if (!app.mapInitialized) {
+    app.map = L.map("admin-map").setView([-15.1165, 39.2666], 13);
+    const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    });
+    tiles.on("tileerror", () => offMsg.classList.remove("hidden"));
+    tiles.addTo(app.map);
+    app.mapLayer = L.layerGroup().addTo(app.map);
+    app.mapInitialized = true;
+  }
+
+  app.mapLayer.clearLayers();
+  for (const g of gruposAtivos) {
+    if (!g.lat || !g.lng) continue;
+    const urg = classeUrgencia(g.maxPct, g.estado);
+    const marker = L.circleMarker([g.lat, g.lng], {
+      radius: 10,
+      color: "#FFFFFF",
+      weight: 2,
+      fillColor: urg.hex,
+      fillOpacity: 0.9
+    });
+    const mapsUrl = `https://maps.google.com/?q=${Number(g.lat).toFixed(6)},${Number(g.lng).toFixed(6)}`;
+    marker.bindPopup(
+      `<strong>${escapeHtml(g.bairro)}</strong><br>`
+      + `Nível: <strong>${formatarPct(g.maxPct)}</strong><br>`
+      + `Estado: ${escapeHtml(g.estado)}<br>`
+      + `Avisos: ${g.ids.length}<br>`
+      + `<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>`
+    );
+    marker.addTo(app.mapLayer);
+  }
+  setTimeout(() => { if (app.map) app.map.invalidateSize(); }, 80);
+}
+
+function renderCampo() {
+  const visiveis = app.rows.filter(r => r.estado === "Mandado recolher" || r.estado === "Em recolha");
+  const grupos = agruparPedidos(visiveis);
+  const el = $("campo-list");
+  el.innerHTML = "";
+  if (grupos.length === 0) {
+    el.innerHTML = `<div class="card"><p style="margin:0;color:var(--ink-muted);">Não há contentores pendentes para recolha neste momento.</p></div>`;
+  } else {
+    grupos.forEach(g => el.appendChild(criarCartaoGrupo(g, "campo")));
+  }
+  renderRelatorioCampo();
+}
+
+/* ============================================================================
+   RELATÓRIOS POR BAIRRO, CSV BOM, PNG CANVAS E PDF
+   ============================================================================ */
+function filtrarPorPeriodo(rows, periodo) {
+  if (periodo === "all") return rows;
+  const agora = Date.now();
+  const hojeStr = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Maputo" });
+  return rows.filter(r => {
+    const t = new Date(r.ts).getTime();
+    if (isNaN(t)) return false;
+    if (periodo === "today") {
+      return new Date(r.ts).toLocaleDateString("en-CA", { timeZone: "Africa/Maputo" }) === hojeStr;
+    }
+    const dias = periodo === "7d" ? 7 : 30;
+    return (agora - t) <= dias * 86400000;
+  });
+}
+
+function calcularMetricasBairros(rows) {
+  const porBairro = {};
+  const initB = b => ({
+    bairro: b, pedidos: 0, pend: 0, mand: 0, emrec: 0, rec: 0, crit: 0,
+    somaPct: 0, ma: [], ac: [], recH: [], totH: [], mandRec: []
+  });
+
+  for (const b of BAIRROS) porBairro[b] = initB(b);
+
+  for (const r of rows) {
+    const b = porBairro[r.bairro] ? r.bairro : (porBairro[r.bairro] = initB(r.bairro || "Outro"), r.bairro || "Outro");
+    const m = porBairro[b];
+    m.pedidos++;
+    if (r.estado === "Reportado") m.pend++;
+    else if (r.estado === "Mandado recolher") m.mand++;
+    else if (r.estado === "Em recolha") m.emrec++;
+    else if (r.estado === "Recolhido") m.rec++;
+
+    const p = Number(r.pct) || 0;
+    if (p >= 100) m.crit++;
+    m.somaPct += p;
+
+    const hMA = horasEntre(r.ts, r.tm); if (hMA !== null) m.ma.push(hMA);
+    const hAC = horasEntre(r.tm, r.tr); if (hAC !== null) m.ac.push(hAC);
+    const hRec = horasEntre(r.tr, r.tf); if (hRec !== null) m.recH.push(hRec);
+    const hTot = horasEntre(r.ts, r.tf); if (hTot !== null) m.totH.push(hTot);
+    const hMR = horasEntre(r.tm, r.tf); if (hMR !== null) m.mandRec.push(hMR);
+  }
+
+  const med = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+  const fmt = v => v === null ? "" : v.toFixed(2);
+
+  const linhas = Object.values(porBairro).filter(m => m.pedidos > 0 || BAIRROS.includes(m.bairro));
+  const tot = initB("TOTAL");
+  for (const m of linhas) {
+    tot.pedidos += m.pedidos; tot.pend += m.pend; tot.mand += m.mand;
+    tot.emrec += m.emrec; tot.rec += m.rec; tot.crit += m.crit; tot.somaPct += m.somaPct;
+    tot.ma.push(...m.ma); tot.ac.push(...m.ac); tot.recH.push(...m.recH);
+    tot.totH.push(...m.totH); tot.mandRec.push(...m.mandRec);
+  }
+
+  const mapRow = m => ({
+    bairro: m.bairro,
+    pedidos: m.pedidos,
+    pend: m.pend,
+    mand: m.mand,
+    emrec: m.emrec,
+    rec: m.rec,
+    crit: m.crit,
+    pctMed: m.pedidos ? (m.somaPct / m.pedidos).toFixed(1) : "0.0",
+    hMA: fmt(med(m.ma)),
+    hAC: fmt(med(m.ac)),
+    hRec: fmt(med(m.recH)),
+    hTot: fmt(med(m.totH)),
+    hMandRec: fmt(med(m.mandRec))
+  });
+
+  return { linhas: linhas.map(mapRow), total: mapRow(tot) };
+}
+
+function renderRelatorioAdmin() {
+  const periodo = $("admin-period").value;
+  const dados = calcularMetricasBairros(filtrarPorPeriodo(app.rows, periodo));
+  const todos = [...dados.linhas, dados.total];
+  $("admin-report-tbody").innerHTML = todos.map((r, i) => `
+    <tr style="${i === todos.length - 1 ? "font-weight:800;background:var(--surface-alt);" : ""}">
+      <td>${escapeHtml(r.bairro)}</td>
+      <td class="tabular">${r.pedidos}</td>
+      <td class="tabular">${r.pend}</td>
+      <td class="tabular">${r.mand}</td>
+      <td class="tabular">${r.emrec}</td>
+      <td class="tabular">${r.rec}</td>
+      <td class="tabular">${r.crit}</td>
+      <td class="tabular">${r.pctMed}</td>
+      <td class="tabular">${r.hMA || "—"}</td>
+      <td class="tabular">${r.hAC || "—"}</td>
+      <td class="tabular">${r.hRec || "—"}</td>
+      <td class="tabular">${r.hTot || "—"}</td>
+    </tr>
+  `).join("");
+}
+
+function renderRelatorioCampo() {
+  const periodo = $("campo-period").value;
+  const dados = calcularMetricasBairros(filtrarPorPeriodo(app.rows, periodo));
+  const todos = [...dados.linhas, dados.total];
+  $("campo-report-tbody").innerHTML = todos.map((r, i) => `
+    <tr style="${i === todos.length - 1 ? "font-weight:800;background:var(--surface-alt);" : ""}">
+      <td>${escapeHtml(r.bairro)}</td>
+      <td class="tabular">${r.mand}</td>
+      <td class="tabular">${r.emrec}</td>
+      <td class="tabular">${r.rec}</td>
+      <td class="tabular">${r.hRec || "—"}</td>
+      <td class="tabular">${r.hMandRec || "—"}</td>
+    </tr>
+  `).join("");
+}
+
+function descarregarCsv(nome, linhasArr) {
+  const csv = "\uFEFF" + linhasArr.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nome;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 10000);
+}
+
+function exportarTabelaPng(titulo, periodoTexto, headers, rowsData, nomeArquivo) {
+  const cv = document.createElement("canvas");
+  const w = Math.max(920, headers.length * 88 + 40);
+  const h = 110 + (rowsData.length + 1) * 28;
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext("2d");
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = "#1B6B46";
+  ctx.fillRect(0, 0, w, 64);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 20px sans-serif";
+  ctx.fillText(titulo, 20, 30);
+  ctx.font = "13px sans-serif";
+  ctx.fillText(`Período: ${periodoTexto}  |  Gerado em: ${new Date().toLocaleString("pt-PT", { timeZone: "Africa/Maputo" })}`, 20, 52);
+
+  const colW = (w - 40) / headers.length;
+  const drawRow = (cols, y, bold, bg) => {
+    if (bg) { ctx.fillStyle = bg; ctx.fillRect(20, y, w - 40, 26); }
+    ctx.strokeStyle = "#D5DFD8";
+    ctx.strokeRect(20, y, w - 40, 26);
+    ctx.fillStyle = "#17231C";
+    ctx.font = (bold ? "bold " : "") + "12px sans-serif";
+    cols.forEach((c, idx) => {
+      ctx.fillText(String(c ?? ""), 26 + idx * colW, y + 17);
+    });
+  };
+
+  drawRow(headers, 80, true, "#ECF1ED");
+  rowsData.forEach((r, idx) => {
+    drawRow(r, 80 + (idx + 1) * 26, idx === rowsData.length - 1, idx === rowsData.length - 1 ? "#E3F2EA" : null);
+  });
+
+  const url = cv.toDataURL("image/png");
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nomeArquivo;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 10000);
+}
+
+/* ============================================================================
+   INICIALIZAÇÃO E EVENTOS
+   ============================================================================ */
+function iniciar() {
+  // Preencher os 18 bairros
+  const selB = $("select-bairro");
+  for (const b of BAIRROS) {
+    const o = document.createElement("option");
+    o.value = b;
+    o.textContent = b;
+    selB.appendChild(o);
+  }
+
+  if (!apiConfigurada()) {
+    $("api-not-configured-note").classList.remove("hidden");
+  }
+
+  // Mostrar introdução na primeira visita do aparelho
+  if (!localStorage.getItem("nampula_intro_vista")) {
+    mostrarVista("intro");
+  } else {
+    mostrarVista("morador");
+  }
+
+  $("btn-start-app").addEventListener("click", () => {
+    localStorage.setItem("nampula_intro_vista", "1");
+    mostrarVista(app.role === "admin" ? "admin" : (app.role === "campo" ? "campo" : "morador"));
+  });
+
+  // Menu lateral
+  $("btn-menu").addEventListener("click", abrirMenu);
+  $("btn-close-drawer").addEventListener("click", fecharMenu);
+  $("drawer-backdrop").addEventListener("click", fecharMenu);
+
+  document.querySelectorAll(".drawer-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      fecharMenu();
+      const dest = btn.dataset.nav;
+      if (dest === "morador") mostrarVista("morador");
+      else if (dest === "sobre") mostrarVista("sobre");
+      else if (dest === "campo") {
+        if (app.role === "campo" || app.role === "admin") mostrarVista("campo");
+        else abrirModalLogin("campo");
+      } else if (dest === "admin") {
+        if (app.role === "admin") mostrarVista("admin");
+        else abrirModalLogin("admin");
+      }
+    });
+  });
+
+  // Faixa laranja de alerta
+  $("admin-alert-banner").addEventListener("click", () => {
+    app.newAlertCount = 0;
+    document.title = "Contentores de Nampula";
+    $("admin-alert-banner").classList.add("hidden");
+    document.querySelector('[data-admin-tab="ativos"]').click();
+  });
+
+  // Morador: foto, GPS, percentagem e envio
+  $("btn-take-photo").addEventListener("click", () => $("input-foto").click());
+  $("input-foto").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const fsBox = $("foto-status");
+    fsBox.className = "status-box";
+    fsBox.classList.remove("hidden");
+    fsBox.textContent = "A preparar fotografia…";
+    try {
+      app.fotoBase64 = await reduzirFoto(file);
+      $("foto-preview").src = app.fotoBase64;
+      $("foto-preview").classList.remove("hidden");
+      fsBox.className = "status-box ok";
+      fsBox.textContent = "Fotografia pronta para envio.";
+    } catch (err) {
+      fsBox.className = "status-box err";
+      fsBox.textContent = err.message;
+    }
+  });
+
+  $("btn-get-gps").addEventListener("click", obterLocalizacao);
+
+  document.querySelectorAll(".pct-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".pct-btn").forEach(x => x.classList.remove("selected"));
+      b.classList.add("selected");
+      app.selectedPct = Number(b.dataset.pct);
+    });
+  });
+
+  $("btn-send-report").addEventListener("click", enviarReporteMorador);
+
+  // Login modal
+  $("btn-login-cancel").addEventListener("click", () => $("modal-login").classList.add("hidden"));
+  $("btn-login-submit").addEventListener("click", submeterLogin);
+  $("login-pw").addEventListener("keydown", e => { if (e.key === "Enter") submeterLogin(); });
+
+  // Confirmação e foto modal
+  $("btn-confirm-no").addEventListener("click", () => { $("modal-confirm").classList.add("hidden"); app.confirmCb = null; });
+  $("btn-confirm-yes").addEventListener("click", () => {
+    $("modal-confirm").classList.add("hidden");
+    if (app.confirmCb) { const fn = app.confirmCb; app.confirmCb = null; fn(); }
+  });
+  $("btn-close-photo").addEventListener("click", () => $("modal-photo").classList.add("hidden"));
+
+  // Sub-abas Admin
+  document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const alvo = btn.dataset.adminTab;
+      ["ativos", "mapa", "arquivo", "relatorio"].forEach(t => $("admin-tab-" + t).classList.toggle("hidden", t !== alvo));
+      if (alvo === "mapa") renderMapaAdmin(agruparPedidos(app.rows.filter(r => r.estado !== "Recolhido")));
+    });
+  });
+
+  // Sub-abas Campo
+  document.querySelectorAll("[data-campo-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-campo-tab]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const alvo = btn.dataset.campoTab;
+      $("campo-tab-recolher").classList.toggle("hidden", alvo !== "recolher");
+      $("campo-tab-relatorio").classList.toggle("hidden", alvo !== "relatorio");
+    });
+  });
+
+  // Sair e Definições
+  $("btn-campo-logout").addEventListener("click", sairPerfil);
+  $("btn-admin-logout").addEventListener("click", sairPerfil);
+  $("btn-admin-logout-2").addEventListener("click", sairPerfil);
+
+  $("btn-save-config").addEventListener("click", async () => {
+    const st = $("cfg-status");
+    st.className = "status-box";
+    st.classList.remove("hidden");
+    const novaPwAdmin = $("cfg-pw-admin").value.trim();
+    const novaPwCampo = $("cfg-pw-campo").value.trim();
+    if (!novaPwAdmin && !novaPwCampo) {
+      st.className = "status-box warn";
+      st.textContent = "Escreva a nova senha que pretende guardar.";
+      return;
+    }
+    try {
+      const res = await fetch(URL_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ acao: "config", pw: app.pw, novaPwAdmin, novaPwCampo })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.erro || "Erro ao guardar senhas.");
+      if (novaPwAdmin) app.pw = novaPwAdmin;
+      $("cfg-pw-admin").value = "";
+      $("cfg-pw-campo").value = "";
+      st.className = "status-box ok";
+      st.textContent = "Senhas actualizadas com sucesso no servidor.";
+    } catch (err) {
+      st.className = "status-box err";
+      st.textContent = err.message;
+    }
+  });
+
+  // Eliminar vários do arquivo
+  $("btn-archive-del-many").addEventListener("click", () => {
+    const age = $("archive-del-age").value;
+    const recolhidos = app.rows.filter(r => r.estado === "Recolhido");
+    const agora = Date.now();
+    const alvo = recolhidos.filter(r => {
+      if (age === "all") return true;
+      const dias = Number(age);
+      const t = new Date(r.tf || r.ts).getTime();
+      return !isNaN(t) && (agora - t) >= dias * 86400000;
+    });
+    if (alvo.length === 0) {
+      alert("Não existem pedidos arquivados que correspondam a esse critério.");
+      return;
+    }
+    pedirConfirmacao(
+      "Eliminar vários do arquivo",
+      `Vai eliminar ${alvo.length} registo(s) arquivado(s). Deixarão de contar nos relatórios e as fotos irão para o lixo do Drive. Deseja continuar?`,
+      () => apagarIds(alvo.map(r => r.id))
+    );
+  });
+
+  // Filtros e exportações Admin
+  $("admin-period").addEventListener("change", renderRelatorioAdmin);
+  $("campo-period").addEventListener("change", renderRelatorioCampo);
+
+  $("btn-adm-csv-bairro").addEventListener("click", () => {
+    const p = $("admin-period").value;
+    const d = calcularMetricasBairros(filtrarPorPeriodo(app.rows, p));
+    const hdr = ["Bairro", "Pedidos", "Pend", "Mandad", "Em_rec", "Recolh", "Criticos_100", "Pct_med", "h_M_A", "h_A_C", "h_Rec", "h_Total"];
+    const rows = [...d.linhas, d.total].map(r => [r.bairro, r.pedidos, r.pend, r.mand, r.emrec, r.rec, r.crit, r.pctMed, r.hMA, r.hAC, r.hRec, r.hTot]);
+    descarregarCsv("contentores_nampula_por_bairro.csv", [hdr, ...rows]);
+  });
+
+  $("btn-adm-csv-todos").addEventListener("click", () => {
+    const p = $("admin-period").value;
+    const lista = filtrarPorPeriodo(app.rows, p);
+    const hdr = ["id", "ts", "bairro", "pct", "lat", "lng", "foto", "estado", "tm", "tr", "tf"];
+    const rows = lista.map(r => [r.id, r.ts, r.bairro, r.pct, r.lat, r.lng, r.foto, r.estado, r.tm, r.tr, r.tf]);
+    descarregarCsv("contentores_nampula_todos_pedidos.csv", [hdr, ...rows]);
+  });
+
+  $("btn-adm-png").addEventListener("click", () => {
+    const sel = $("admin-period");
+    const d = calcularMetricasBairros(filtrarPorPeriodo(app.rows, sel.value));
+    const hdr = ["Bairro", "Pedidos", "Pend.", "Mand.", "Em rec.", "Recolh.", "Crít.", "% méd.", "h M->A", "h A->C", "h Rec.", "h Total"];
+    const rows = [...d.linhas, d.total].map(r => [r.bairro, r.pedidos, r.pend, r.mand, r.emrec, r.rec, r.crit, r.pctMed, r.hMA || "-", r.hAC || "-", r.hRec || "-", r.hTot || "-"]);
+    exportarTabelaPng("Contentores de Nampula — Relatório por Bairro", sel.options[sel.selectedIndex].text, hdr, rows, "relatorio_nampula_admin.png");
+  });
+
+  $("btn-adm-pdf").addEventListener("click", () => window.print());
+
+  // Exportações Campo
+  $("btn-campo-csv").addEventListener("click", () => {
+    const p = $("campo-period").value;
+    const d = calcularMetricasBairros(filtrarPorPeriodo(app.rows, p));
+    const hdr = ["Bairro", "Aguardam", "Em_recolha", "Recolhidos", "h_Recolha", "h_Mandado_Recolhido"];
+    const rows = [...d.linhas, d.total].map(r => [r.bairro, r.mand, r.emrec, r.rec, r.hRec, r.hMandRec]);
+    descarregarCsv("contentores_nampula_campo.csv", [hdr, ...rows]);
+  });
+
+  $("btn-campo-png").addEventListener("click", () => {
+    const sel = $("campo-period");
+    const d = calcularMetricasBairros(filtrarPorPeriodo(app.rows, sel.value));
+    const hdr = ["Bairro", "Aguardam", "Em recolha", "Recolhidos", "h Recolha", "h Mandado->Recolhido"];
+    const rows = [...d.linhas, d.total].map(r => [r.bairro, r.mand, r.emrec, r.rec, r.hRec || "-", r.hMandRec || "-"]);
+    exportarTabelaPng("Contentores de Nampula — Relatório Equipa de Campo", sel.options[sel.selectedIndex].text, hdr, rows, "relatorio_nampula_campo.png");
+  });
+
+  $("btn-campo-pdf").addEventListener("click", () => window.print());
+}
+
+window.addEventListener("DOMContentLoaded", iniciar);
+</script>
+</body>
+</html>
